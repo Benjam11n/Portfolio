@@ -11,9 +11,9 @@
     "commitlint": "commitlint",
     "dev": "turbo run dev",
     "homepage:media-check": "pnpm --filter web homepage:media-check",
-    "lint": "ultracite check",
-    "fix": "ultracite fix",
-    "knip": "knip",
+    "lint": "oxfmt --check && oxlint --deny-warnings",
+    "fix": "oxlint --fix && oxfmt --write",
+    "knip": "knip && knip --production --include files --workspace web",
     "typecheck": "turbo run typecheck",
     "clean": "turbo run clean",
     "test": "turbo run test",
@@ -21,15 +21,14 @@
     "test:e2e": "turbo run test:e2e"
   },
   "devDependencies": {
-    "@commitlint/cli": "^20.5.3",
-    "@commitlint/config-conventional": "^20.5.3",
-    "@typescript/native-preview": "7.0.0-dev.20260423.1",
-    "knip": "^6.3.0",
-    "lefthook": "^2.1.4",
-    "oxfmt": "^0.41.0",
-    "oxlint": "^1.56.0",
-    "turbo": "^2.9.14",
-    "ultracite": "^7.3.2"
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "knip": "^6.56.0",
+    "lefthook": "^2.3.3",
+    "oxfmt": "^0.82.0",
+    "oxlint": "^1.97.0",
+    "turbo": "^2.11.14",
+    "typescript": "7.0.2"
   },
   "engines": {
     "node": "24.18.0"

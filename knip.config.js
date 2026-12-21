@@ -1,18 +1,17 @@
 /** @type {import('knip').KnipConfig} */
 export default {
-  ignoreDependencies: ["oxfmt"],
   workspaces: {
     "apps/web": {
-      entry: ["app/**/*.{ts,tsx}"],
-      ignore: ["components/ui/**/*.{ts,tsx}"],
-      ignoreDependencies: ["tailwindcss"],
-      project: ["**/*.{ts,tsx}"],
+      entry: ["app/**/*.{ts,tsx}!", "scripts/check-homepage-media.ts!"],
+      project: [
+        "**/*.{ts,tsx,css}!",
+        "!**/*.test.{ts,tsx}!",
+        "!e2e/**!",
+        "!__mocks__/**!",
+      ],
     },
     "packages/*": {
       project: ["**/*.{ts,tsx}"],
-    },
-    "packages/logger": {
-      ignoreDependencies: ["pino-pretty"],
     },
     "packages/typescript-config": {
       entry: [],

@@ -9,16 +9,16 @@
   },
   "scripts": {
     "clean": "rm -rf .cache .turbo dist node_modules",
-    "typecheck": "tsgo --noEmit --emitDeclarationOnly false"
+    "typecheck": "tsc --noEmit --emitDeclarationOnly false"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
-    "posthog-js": "^1.376.0"
+    "posthog-js": "^1.458.10"
   },
   "devDependencies": {
     "@repo/typescript-config": "workspace:*",
-    "@types/node": "25.9.1",
-    "@types/react": "19.2.14"
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.3"
   },
   "peerDependencies": {
     "next": "^16.0.0",

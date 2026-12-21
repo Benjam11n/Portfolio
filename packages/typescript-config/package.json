@@ -4,6 +4,6 @@
   "private": true,
   "scripts": {
     "clean": "rm -rf .cache .turbo dist node_modules",
-    "typecheck": "tsgo --project ./tsconfig.base-check.json --noEmit --emitDeclarationOnly false && tsgo --project ./tsconfig.nextjs-check.json --noEmit --emitDeclarationOnly false && tsgo --project ./tsconfig.react-library-check.json --noEmit --emitDeclarationOnly false"
+    "typecheck": "tsc --project ./tsconfig.base-check.json --noEmit --emitDeclarationOnly false && tsc --project ./tsconfig.nextjs-check.json --noEmit --emitDeclarationOnly false && tsc --project ./tsconfig.react-library-check.json --noEmit --emitDeclarationOnly false"
   }
 }

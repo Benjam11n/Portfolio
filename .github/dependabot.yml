@@ -22,7 +22,6 @@ updates:
         patterns:
           - "*"
         exclude-patterns:
-          - "ultracite"
           - "oxfmt"
           - "oxlint"
           - "react"
@@ -37,7 +36,6 @@ updates:
           - "minor"
           - "patch"
     ignore:
-      - dependency-name: "ultracite"
       - dependency-name: "oxfmt"
       - dependency-name: "oxlint"
       - dependency-name: "react"
