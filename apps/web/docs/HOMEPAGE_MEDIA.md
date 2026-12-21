@@ -49,7 +49,6 @@ bash apps/web/scripts/generate-homepage-previews.sh
 - Project preview video: `<= 60 KB`
 - Project preview poster: `<= 30 KB`
 - Project hero image: `<= 300 KB`
-- Certification image: `<= 225 KB`
 - Experience image/poster: `<= 175 KB`
 - Experience preview video: `<= 60 KB`
 - Homepage GIFs: disallowed

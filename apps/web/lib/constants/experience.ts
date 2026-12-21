@@ -1,9 +1,8 @@
 import type { Experience } from "@/lib/types";
-import { experiencesArraySchema } from "@/lib/validations/constants";
 
-const rawWorkExperiences: Experience[] = [
+export const workExperiences: Experience[] = [
   {
-    icon: "/experiences/govtech-preview.mp4",
+    icon: "/experiences/govtech.png",
     iconBackgroundColor: "#fff",
     iconScale: 1.5,
     id: 5,
@@ -73,8 +72,3 @@ const rawWorkExperiences: Experience[] = [
     startDate: { month: 5, year: 2024 },
   },
 ];
-
-const validatedWorkExperiences =
-  experiencesArraySchema.parse(rawWorkExperiences);
-
-export const workExperiences: Experience[] = validatedWorkExperiences;

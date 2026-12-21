@@ -5,7 +5,6 @@ import type { Project } from "@/lib/types";
 import { ProjectHero } from "./project-hero";
 
 const mockProject: Project = {
-  client: "Personal",
   description: "A **test** project description",
   github: "https://github.com/test",
   hero_image: "/hero.jpg",
@@ -14,8 +13,7 @@ const mockProject: Project = {
   location: "Remote",
   logo: "/logo.png",
   logoStyle: { backgroundColor: "#000" },
-  services: "Web",
-  techStack: ["react"],
+  techStack: ["React"],
   title: "Test Project - Subtitle",
   year: 2024,
 };

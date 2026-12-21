@@ -2,12 +2,10 @@ import { createMetadata } from "@repo/seo";
 import { JsonLd } from "@repo/seo/json-ld";
 
 import { About } from "@/components/sections/about";
-import { Certifications } from "@/components/sections/certification";
 import { Contact } from "@/components/sections/contact";
 import { Experience } from "@/components/sections/experience";
 import { Hero } from "@/components/sections/hero";
 import { Projects } from "@/components/sections/projects";
-import { TechStack } from "@/components/sections/tech-stack";
 import { SITE_METADATA } from "@/lib/constants/metadata";
 
 export const metadata = createMetadata({
@@ -55,8 +53,6 @@ export default function Home() {
       <About />
       <Experience />
       <Projects />
-      <TechStack />
-      <Certifications />
       <Contact />
     </main>
   );

@@ -27,39 +27,16 @@ describe(Button, () => {
     );
   });
 
-  it("disables interaction and shows a spinner in the loading state", () => {
+  it("respects the native disabled state", () => {
     const handleClick = vi.fn();
-
     render(
-      <Button onClick={handleClick} variant="loading">
-        Loading
+      <Button disabled onClick={handleClick}>
+        Save
       </Button>
     );
-
-    const button = screen.getByRole("button", { name: /loading/i });
-
+    const button = screen.getByRole("button", { name: "Save" });
     fireEvent.click(button);
-
     expect(button).toBeDisabled();
-    expect(button.querySelector("svg")).toBeInTheDocument();
     expect(handleClick).not.toHaveBeenCalled();
-  });
-
-  it("keeps the success variant interactive", () => {
-    const handleClick = vi.fn();
-
-    render(
-      <Button onClick={handleClick} variant="success">
-        Success
-      </Button>
-    );
-
-    const button = screen.getByRole("button", { name: /success/i });
-
-    fireEvent.click(button);
-
-    expect(button).not.toBeDisabled();
-    expect(button.querySelector("svg")).toBeInTheDocument();
-    expect(handleClick.mock.calls).toHaveLength(1);
   });
 });

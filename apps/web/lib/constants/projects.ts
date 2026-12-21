@@ -1,9 +1,7 @@
 import type { Project } from "@/lib/types/index";
-import { projectsArraySchema } from "@/lib/validations/constants";
 
-const rawProjects: Project[] = [
+export const PROJECTS: Project[] = [
   {
-    client: "Personal Project",
     description:
       "**Zucchini** is a **local-first desktop habit tracker** built for people who want consistent daily momentum without handing their routines over to a cloud service.",
     features: [
@@ -25,27 +23,24 @@ const rawProjects: Project[] = [
     },
     preview_poster: "/projects/zucchini/preview-poster.jpg",
     preview_video: "/projects/zucchini/preview.mp4",
-    services: "Desktop App, Productivity",
-    status: "in-development",
     subdesc:
       "Built with **Electron, React, TypeScript, Drizzle ORM, Vite**, **Framer Motion**, **Tailwind CSS**, and **shadcn/ui**, **Zucchini** focuses on fast daily check-ins, reminder-driven routines, streak protection, and clear weekly review feedback while keeping your data on your own machine.",
     techStack: [
-      "electron",
-      "react",
-      "typescript",
-      "drizzle-orm",
-      "vite",
-      "framer",
-      "tailwind",
-      "shadcn-ui",
-      "zustand",
+      "Electron",
+      "React",
+      "TypeScript",
+      "Drizzle ORM",
+      "Vite",
+      "Framer Motion",
+      "Tailwind CSS",
+      "shadcn/ui",
+      "Zustand",
     ],
     title: "Zucchini - Local-First Habit Tracker",
     video_overview: "/projects/zucchini/video.mp4",
     year: 2026,
   },
   {
-    client: "Hackathon",
     description:
       "Pioneering a **tele-rehabilitation platform** that combines **real-time computer vision** with **biomechanical analysis**.",
     features: [
@@ -67,19 +62,18 @@ const rawProjects: Project[] = [
     },
     preview_poster: "/projects/disknee/preview-poster.jpg",
     preview_video: "/projects/disknee/preview.mp4",
-    services: "Computer Vision, Healthcare",
     subdesc:
       "**DisKnee** revolutionizes knee recovery by delivering **precise movement tracking** and instant feedback without expensive hardware. Built with **Next.js, React, TypeScript, Tailwind CSS, shadcn/ui**, and a **FastAPI-backed** inference pipeline, custom pose smoothing, and calibrated rehabilitation metrics, it focused on responsive movement analysis with **extremely high pose detection accuracy**.",
     techStack: [
-      "nextjs",
-      "react",
-      "typescript",
-      "tailwind",
-      "shadcn-ui",
-      "python",
-      "pytorch",
-      "fastapi",
-      "supabase",
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "shadcn/ui",
+      "Python",
+      "PyTorch",
+      "FastAPI",
+      "Supabase",
     ],
     title:
       "DisKnee - Advanced Computer Vision Platform for Sports Medicine & Rehabilitation",
@@ -87,7 +81,6 @@ const rawProjects: Project[] = [
     year: 2025,
   },
   {
-    client: "Hackathon",
     description:
       "A platform that uses **AI-powered digital twins** to revolutionize **mental health therapy** and treatment.",
     features: [
@@ -108,24 +101,22 @@ const rawProjects: Project[] = [
     },
     preview_poster: "/projects/twinAI/preview-poster.jpg",
     preview_video: "/projects/twinAI/preview.mp4",
-    services: "AI, Web Development",
     subdesc:
       "**TwinAI** creates virtual representations of patients’ **psychological states**, enabling therapists to **simulate interventions**, track **mood patterns**, and develop **personalized treatment plans**.",
     techStack: [
-      "nextjs",
-      "react",
-      "tailwind",
-      "typescript",
-      "shadcn-ui",
-      "mongodb",
-      "pytorch",
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+      "TypeScript",
+      "shadcn/ui",
+      "MongoDB",
+      "PyTorch",
     ],
     title: "TwinAI - AI-Powered Digital Twins for Therapy",
     video_overview: "/projects/twinAI/video.mp4",
     year: 2025,
   },
   {
-    client: "Personal Project",
     description:
       "A **digital poker chip tracker** that lets you and your friends enjoy **poker games** without **physical chips**.",
     features: [
@@ -147,25 +138,22 @@ const rawProjects: Project[] = [
     },
     preview_poster: "/projects/chip/preview-poster.jpg",
     preview_video: "/projects/chip/preview.mp4",
-    services: "Web App, Real-time",
-    status: "completed",
     subdesc:
       "Built with **Next.js, React, TypeScript**, and **Supabase**. **Chip** provides a **seamless** and **reliable** poker experience with **real-time updates** and **easy chip management**.",
     techStack: [
-      "nextjs",
-      "react",
-      "tailwind",
-      "typescript",
-      "shadcn-ui",
-      "framer",
-      "supabase",
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+      "TypeScript",
+      "shadcn/ui",
+      "Framer Motion",
+      "Supabase",
     ],
     title: "Chip - Play poker anytime, anywhere",
     video_overview: "/projects/chip/video.mp4",
     year: 2024,
   },
   {
-    client: "WorldQuant",
     description:
       "Achieved **4th place** in the prestigious **WorldQuant NUS Alphathon** by developing **alpha-generating quantitative trading strategies**.",
     hero_image: "/projects/worldquant/hero.png",
@@ -178,7 +166,6 @@ const rawProjects: Project[] = [
     },
     preview_poster: "/projects/worldquant/preview-poster.jpg",
     preview_video: "/projects/worldquant/preview.mp4",
-    services: "Quantitative Research, Alpha Design",
     subdesc:
       "Utilized **Fast Expression Language** and **quantitative research methodologies** to identify **market patterns** and develop **high-performance predictive models** on the **BRAIN platform**.",
     techStack: [],
@@ -187,7 +174,6 @@ const rawProjects: Project[] = [
     year: 2024,
   },
   {
-    client: "Personal Project",
     description:
       "**Birds of a Feather** is a **community forum** designed for **bird lovers** to connect, share knowledge, and discuss their passion.",
     features: [
@@ -207,23 +193,18 @@ const rawProjects: Project[] = [
     },
     preview_poster: "/projects/birds-of-a-feather/preview-poster.jpg",
     preview_video: "/projects/birds-of-a-feather/preview.mp4",
-    services: "Community, Forum",
     subdesc:
       "Built with **React, TypeScript, Tailwind CSS, shadcn/ui**, and **Docker**. **Birds of a Feather** is a **modern forum** that brings **bird enthusiasts** together.",
     techStack: [
-      "react",
-      "tailwind",
-      "typescript",
-      "shadcn-ui",
-      "postgres",
-      "docker",
+      "React",
+      "Tailwind CSS",
+      "TypeScript",
+      "shadcn/ui",
+      "Postgres",
+      "Docker",
     ],
     title: "Birds of a Feather - My First React Project",
     video_overview: "/projects/birds-of-a-feather/video.mp4",
     year: 2024,
   },
 ];
-
-const validatedProjects = projectsArraySchema.parse(rawProjects);
-
-export const PROJECTS: Project[] = validatedProjects;

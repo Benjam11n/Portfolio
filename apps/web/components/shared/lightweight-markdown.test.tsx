@@ -17,7 +17,7 @@ describe("lightweight markdown", () => {
     );
 
     const strongElement = container.querySelector("strong");
-    expect(strongElement).toBeDefined();
+    expect(strongElement).toHaveClass("font-bold");
     expect(strongElement?.textContent).toBe("Bold text");
   });
 
@@ -45,5 +45,18 @@ describe("lightweight markdown", () => {
     expect(container.textContent).toBe("Start bold and link end");
     expect(container.querySelector("strong")?.textContent).toBe("bold");
     expect(container.querySelector("a")?.textContent).toBe("link");
+  });
+});
+
+describe("inline link safety", () => {
+  it("keeps formatted labels for unsafe and invalid destinations", () => {
+    const { container } = render(
+      <LightweightMarkdown>
+        [**Label**](javascript:bad) [Other](invalid)
+      </LightweightMarkdown>
+    );
+    expect(container.querySelector("a")).toBeNull();
+    expect(container.querySelector("strong")?.textContent).toBe("Label");
+    expect(container.textContent).toBe("Label Other");
   });
 });

@@ -2,11 +2,7 @@ import { expect, test } from "@playwright/test";
 
 import { HOMEPAGE_MEDIA_BUDGETS } from "@/lib/constants/homepage-media-budgets";
 
-const HOMEPAGE_MEDIA_PREFIXES = [
-  "/certifications/",
-  "/experiences/",
-  "/projects/",
-];
+const HOMEPAGE_MEDIA_PREFIXES = ["/experiences/", "/projects/"];
 
 const isHomepageMediaPath = (pathname: string) =>
   HOMEPAGE_MEDIA_PREFIXES.some((prefix) => pathname.startsWith(prefix));
@@ -44,12 +40,7 @@ test.describe("Homepage performance budgets", () => {
     await expect(
       page.getByRole("heading", { name: "Experience" })
     ).toBeVisible();
-    await expect(
-      page.getByRole("heading", {
-        exact: true,
-        name: "Certifications & Courses",
-      })
-    ).toBeVisible();
+
     await expect(
       page.getByRole("heading", { exact: true, name: "Contact" })
     ).toBeVisible();

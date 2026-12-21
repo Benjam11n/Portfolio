@@ -1,122 +1,60 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
-import {
-  FINE_HOVER_MEDIA_QUERY,
-  PROJECT_PREVIEW_DELAY_MS,
-} from "@/components/features/projects/project-card/constants";
 import { useShouldReduceMotion } from "@/lib/hooks/performance/use-should-reduce-motion";
-import { useMobileDetection } from "@/lib/hooks/utils/use-mobile-detection";
+import { createMediaQueryHook } from "@/lib/hooks/utils/create-media-query-hook";
 
-interface UseProjectCardPreviewOptions {
-  hasPreviewVideo: boolean;
-}
+import { PROJECT_PREVIEW_DELAY_MS } from "./constants";
 
-export const useProjectCardPreview = ({
-  hasPreviewVideo,
-}: UseProjectCardPreviewOptions) => {
-  const isMobile = useMobileDetection();
-  const shouldReduceMotion = useShouldReduceMotion();
-  const previewTimeoutRef = useRef<number | null>(null);
+const useDesktopHover = createMediaQueryHook(
+  "(min-width: 768px) and (hover: hover) and (pointer: fine)"
+);
+
+export const useProjectCardPreview = (hasPreviewVideo: boolean) => {
+  const desktopHover = useDesktopHover();
+  const reduceMotion = useShouldReduceMotion();
+  const enabled = hasPreviewVideo && desktopHover && !reduceMotion;
   const previewVideoRef = useRef<HTMLVideoElement>(null);
-  const [hasFineHover, setHasFineHover] = useState(false);
-  const [shouldLoadPreview, setShouldLoadPreview] = useState(false);
-  const [isPreviewVisible, setIsPreviewVisible] = useState(false);
+  const timer = useRef<number | undefined>(undefined);
+  const [state, setState] = useState<"idle" | "playing" | "paused">("idle");
 
-  const canPreview =
-    hasPreviewVideo && !isMobile && !shouldReduceMotion && hasFineHover;
+  if (!enabled && state !== "idle") setState("idle");
+
+  const isPreviewVisible = enabled && state === "playing";
+  const cancelTimer = () => window.clearTimeout(timer.current);
+  useEffect(() => cancelTimer, [enabled]);
+
+  const handleStartPreview = () => {
+    if (!enabled) return;
+    cancelTimer();
+    timer.current = window.setTimeout(
+      () => setState("playing"),
+      PROJECT_PREVIEW_DELAY_MS
+    );
+  };
+  const handleStopPreview = () => {
+    cancelTimer();
+    setState((current) => (current === "idle" ? "idle" : "paused"));
+  };
 
   useEffect(() => {
-    const mediaQuery = window.matchMedia(FINE_HOVER_MEDIA_QUERY);
-    const updateMatch = (event?: MediaQueryListEvent) => {
-      setHasFineHover(event?.matches ?? mediaQuery.matches);
-    };
-
-    updateMatch();
-    mediaQuery.addEventListener("change", updateMatch);
-
+    const video = previewVideoRef.current;
+    if (!video || !isPreviewVisible) return;
+    video.play().catch(() => {
+      /* Keep the poster when autoplay is blocked. */
+    });
     return () => {
-      mediaQuery.removeEventListener("change", updateMatch);
+      video.pause();
+      video.currentTime = 0;
     };
-  }, []);
-
-  useEffect(
-    () => () => {
-      if (previewTimeoutRef.current) {
-        window.clearTimeout(previewTimeoutRef.current);
-      }
-    },
-    []
-  );
-
-  const clearPreviewIntentTimeout = useCallback(() => {
-    if (previewTimeoutRef.current) {
-      window.clearTimeout(previewTimeoutRef.current);
-      previewTimeoutRef.current = null;
-    }
-  }, []);
-
-  const tryPlayPreview = useCallback(async () => {
-    const video = previewVideoRef.current;
-    if (!video) {
-      return;
-    }
-
-    try {
-      await video.play();
-    } catch {
-      // Ignore autoplay failures and keep the poster visible.
-    }
-  }, []);
-
-  const handleStartPreview = useCallback(() => {
-    if (!canPreview) {
-      return;
-    }
-
-    clearPreviewIntentTimeout();
-    previewTimeoutRef.current = window.setTimeout(() => {
-      setShouldLoadPreview(true);
-      setIsPreviewVisible(true);
-    }, PROJECT_PREVIEW_DELAY_MS);
-  }, [canPreview, clearPreviewIntentTimeout]);
-
-  const handleStopPreview = useCallback(() => {
-    clearPreviewIntentTimeout();
-    setIsPreviewVisible(false);
-
-    const video = previewVideoRef.current;
-    if (!video) {
-      return;
-    }
-
-    video.pause();
-    video.currentTime = 0;
-  }, [clearPreviewIntentTimeout]);
-
-  const handlePreviewLoadedData = useCallback(() => {
-    if (!isPreviewVisible) {
-      return;
-    }
-
-    tryPlayPreview();
-  }, [isPreviewVisible, tryPlayPreview]);
-
-  useEffect(() => {
-    if (!(canPreview && shouldLoadPreview && isPreviewVisible)) {
-      return;
-    }
-
-    tryPlayPreview();
-  }, [canPreview, isPreviewVisible, shouldLoadPreview, tryPlayPreview]);
+  }, [isPreviewVisible]);
 
   return {
-    handlePreviewLoadedData,
     handleStartPreview,
     handleStopPreview,
     isPreviewVisible,
     previewVideoRef,
-    shouldLoadPreview,
+    shouldLoadPreview: enabled && state !== "idle",
   };
 };

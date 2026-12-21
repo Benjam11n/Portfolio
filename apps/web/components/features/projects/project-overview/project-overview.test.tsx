@@ -1,19 +1,17 @@
 import { render, screen } from "@testing-library/react";
 
-import type { Project, TechId } from "@/lib/types";
+import type { Project } from "@/lib/types";
 
 import { ProjectOverview } from "./project-overview";
 
 const mockProject: Project = {
-  client: "Me",
   description: "Desc",
   features: ["Feature **1**", "Feature 2"],
   id: "test-project",
   location: "Web",
   logo: "/logo.png",
-  services: "Code",
   subdesc: "A **detailed** overview of the project.",
-  techStack: ["react", "typescript"],
+  techStack: ["React", "TypeScript"],
   title: "Test Project",
   year: 2024,
 };
@@ -42,19 +40,16 @@ describe(ProjectOverview, () => {
     expect(screen.getByText("Feature 3")).toBeInTheDocument();
   });
 
-  it("renders known tech stack items and skips unknown ids", () => {
-    render(
-      <ProjectOverview
-        project={{
-          ...mockProject,
-          techStack: ["react", "unknown-tech" as TechId, "typescript"],
-        }}
-      />
-    );
-
+  it("renders the technologies used by the project", () => {
+    render(<ProjectOverview project={mockProject} />);
     expect(screen.getByText("Built With")).toBeInTheDocument();
-    expect(screen.getByAltText("React")).toBeInTheDocument();
-    expect(screen.getByAltText("TypeScript")).toBeInTheDocument();
+    expect(screen.getByText("React")).toBeInTheDocument();
+    expect(screen.getByText("TypeScript")).toBeInTheDocument();
+  });
+
+  it("hides Built With when the project has no technologies", () => {
+    render(<ProjectOverview project={{ ...mockProject, techStack: [] }} />);
+    expect(screen.queryByText("Built With")).not.toBeInTheDocument();
   });
 
   it("hides the features section when there are no project features", () => {

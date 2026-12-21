@@ -1,4 +1,4 @@
-import { ExternalLink, Github } from "lucide-react";
+import { ExternalLink, GitBranch } from "lucide-react";
 
 import { ShiftButton } from "@/components/shared/shift-button";
 import type { Project } from "@/lib/types";
@@ -28,7 +28,7 @@ export const ProjectHeroActions = ({ project }: ProjectHeroActionsProps) => {
       {project.github && (
         <ShiftButton
           href={project.github}
-          icon={<Github className="size-4" />}
+          icon={<GitBranch className="size-4" />}
           rel="noopener noreferrer"
           target="_blank"
           variant="secondary"

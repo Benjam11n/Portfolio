@@ -7,7 +7,6 @@ import { ProjectCard } from "./project-card";
 const VIEW_PROJECT_REGEX = /View project: Test Project - Subtitle/i;
 
 const mockProject: Project = {
-  client: "Personal",
   description: "A test project description",
   features: [],
   hero_image: "/test-image.jpg",
@@ -15,8 +14,7 @@ const mockProject: Project = {
   location: "Remote",
   logo: "/test-logo.png",
   logoStyle: {},
-  services: "Web Development",
-  techStack: ["react"],
+  techStack: ["React"],
   title: "Test Project - Subtitle",
   video_overview: undefined,
   year: 2024,
@@ -31,11 +29,15 @@ describe(ProjectCard, () => {
     expect(screen.getByText(SUBTITLE_REGEX)).toBeInTheDocument();
   });
 
-  it("renders project image", () => {
+  it("renders the project image and technology icon", () => {
     render(<ProjectCard project={mockProject} />);
     // Check for alt text
     const img = screen.getByAltText("Test Project - Subtitle");
     expect(img).toBeInTheDocument();
+    expect(screen.getByAltText("React")).toHaveAttribute(
+      "src",
+      "/tech-stack/react.svg"
+    );
   });
 
   it("renders accessible link to details", () => {
@@ -44,8 +46,6 @@ describe(ProjectCard, () => {
       name: VIEW_PROJECT_REGEX,
     });
     expect(link).toBeInTheDocument();
-    expect(link).toHaveAttribute("data-hover-cursor");
-    expect(link).toHaveAttribute("data-hover-cursor-label", "View project");
     expect(link).toHaveAttribute("href", "/projects/test-project");
   });
 });

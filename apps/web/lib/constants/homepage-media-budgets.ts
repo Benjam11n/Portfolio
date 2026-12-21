@@ -1,4 +1,4 @@
-interface HomepageMediaRule {
+export interface HomepageMediaRule {
   bytes: number;
   label: string;
 }
@@ -11,9 +11,6 @@ interface HomepageRouteBudget {
 }
 
 interface HomepageMediaBudgets {
-  certifications: {
-    image: HomepageMediaRule;
-  };
   experiences: {
     image: HomepageMediaRule;
     poster: HomepageMediaRule;
@@ -31,12 +28,6 @@ const KB = 1024;
 const MB = KB * 1024;
 
 export const HOMEPAGE_MEDIA_BUDGETS: HomepageMediaBudgets = {
-  certifications: {
-    image: {
-      bytes: 225 * KB,
-      label: "Certification image",
-    },
-  },
   experiences: {
     image: {
       bytes: 175 * KB,

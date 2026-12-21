@@ -1,9 +1,9 @@
 import { BorderedImage } from "@/components/shared/bordered-image";
-import type { Project } from "@/lib/types";
+import type { ProjectSummary } from "@/lib/types";
 
 interface ProjectCardLogoOverlayProps {
   mainTitle: string;
-  project: Project;
+  project: ProjectSummary;
 }
 
 export const ProjectCardLogoOverlay = ({

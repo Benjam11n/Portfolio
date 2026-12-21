@@ -50,21 +50,8 @@ const seedValidHomepageMedia = (publicDir: string) => {
     "/projects/birds-of-a-feather/preview.mp4",
     10_000
   );
-  writeFileOfSize(publicDir, "/certifications/rag-agentic-ai.avif", 40_000);
-  writeFileOfSize(
-    publicDir,
-    "/certifications/deep-learning-specialization.png",
-    126_000
-  );
-  writeFileOfSize(publicDir, "/certifications/docker-kubernetes.png", 200_000);
-  writeFileOfSize(
-    publicDir,
-    "/certifications/pytorch-deep-learning.png",
-    190_000
-  );
-  writeFileOfSize(publicDir, "/certifications/machine-learning.avif", 33_000);
-  writeFileOfSize(publicDir, "/certifications/react-ultimate.png", 217_000);
   writeFileOfSize(publicDir, "/experiences/govtech-preview.mp4", 22_000);
+  writeFileOfSize(publicDir, "/experiences/govtech.png", 40_000);
   writeFileOfSize(publicDir, "/experiences/aumovio.png", 4000);
   writeFileOfSize(publicDir, "/experiences/techcloud.png", 44_000);
   writeFileOfSize(publicDir, "/experiences/worldquant.png", 151_000);

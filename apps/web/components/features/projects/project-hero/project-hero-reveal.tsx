@@ -2,13 +2,16 @@
 
 import { useGSAP } from "@gsap/react";
 import gsapCore from "gsap";
-import type { RefObject } from "react";
+import { useRef, type ReactNode } from "react";
 
-export const useProjectHeroAnimation = (
-  containerRef: RefObject<HTMLDivElement | null>
-) => {
+import { useShouldReduceMotion } from "@/lib/hooks/performance/use-should-reduce-motion";
+
+export const ProjectHeroReveal = ({ children }: { children: ReactNode }) => {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const reduceMotion = useShouldReduceMotion();
   useGSAP(
     () => {
+      if (reduceMotion) return;
       gsapCore.set(".hero-back", { autoAlpha: 0, x: -20 });
       gsapCore.set(".hero-logo", { autoAlpha: 0, scale: 0.8 });
       gsapCore.set(".hero-title", { autoAlpha: 0, y: 20 });
@@ -62,6 +65,11 @@ export const useProjectHeroAnimation = (
         "-=0.6"
       );
     },
-    { scope: containerRef }
+    { scope: containerRef, dependencies: [reduceMotion], revertOnUpdate: true }
+  );
+  return (
+    <div className="w-full" ref={containerRef}>
+      {children}
+    </div>
   );
 };

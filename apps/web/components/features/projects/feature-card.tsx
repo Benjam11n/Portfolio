@@ -1,7 +1,5 @@
-"use client";
-
 import { Card3D } from "@/components/shared/effects/card-3d";
-import { Markdown } from "@/components/shared/markdown";
+import { LightweightMarkdown } from "@/components/shared/lightweight-markdown";
 
 interface FeatureCardProps {
   feature: string;
@@ -19,9 +17,9 @@ export const FeatureCard = ({ feature, index }: FeatureCardProps) => (
         {(index + 1).toString().padStart(2, "0")}
       </div>
       <div className="min-w-0 flex-1 py-0.5 text-[15px] text-foreground/90 leading-relaxed">
-        <Markdown className="[&_strong]:font-semibold [&_strong]:text-foreground">
+        <LightweightMarkdown className="[&_strong]:font-semibold [&_strong]:text-foreground">
           {feature}
-        </Markdown>
+        </LightweightMarkdown>
       </div>
     </div>
   </Card3D>

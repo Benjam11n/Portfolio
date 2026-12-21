@@ -1,6 +1,6 @@
 import { ProjectHeroActions } from "@/components/features/projects/project-hero/project-hero-actions";
 import { ProjectHeroHeading } from "@/components/features/projects/project-hero/project-hero-heading";
-import { Markdown } from "@/components/shared/markdown";
+import { LightweightMarkdown } from "@/components/shared/lightweight-markdown";
 import type { Project } from "@/lib/types";
 
 interface ProjectHeroHeaderProps {
@@ -15,7 +15,7 @@ export const ProjectHeroHeader = ({
   <div className="mb-8">
     <ProjectHeroHeading project={project} title={title} />
     <div className="hero-header-item mb-6 max-w-2xl text-pretty text-base text-muted-foreground leading-relaxed sm:text-lg">
-      <Markdown>{project.description}</Markdown>
+      <LightweightMarkdown>{project.description}</LightweightMarkdown>
     </div>
     <ProjectHeroActions project={project} />
   </div>
