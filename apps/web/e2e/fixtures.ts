@@ -14,3 +14,13 @@ export const projectSlugs = [
 export const waitForPageReady = async (page: Page) => {
   await page.waitForLoadState("networkidle");
 };
+
+export const enableMotion = async (page: Page) => {
+  await page.addInitScript(() => {
+    Object.defineProperties(navigator, {
+      deviceMemory: { configurable: true, value: 8 },
+      hardwareConcurrency: { configurable: true, value: 8 },
+    });
+  });
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+};

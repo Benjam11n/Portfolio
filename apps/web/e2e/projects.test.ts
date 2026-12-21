@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-import { projectSlugs, waitForPageReady } from "./fixtures";
+import { enableMotion, projectSlugs, waitForPageReady } from "./fixtures";
 
 test.describe("Project Pages", () => {
   test.skip(
@@ -16,4 +16,59 @@ test.describe("Project Pages", () => {
       await expect(page.locator("h1")).toBeVisible({ timeout: 15_000 });
     });
   }
+
+  test("keeps the project hero still with reduced motion", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/projects/zucchini");
+    await waitForPageReady(page);
+    await expect(page.locator(".hero-visual")).toHaveCSS("transform", "none");
+    await expect(page.locator(".hero-title")).toBeVisible();
+    await expect(page.locator(".hero-header-item strong").first()).toHaveText(
+      "Zucchini"
+    );
+  });
+
+  test("loads the overview video only when visible", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 720 });
+    await enableMotion(page);
+    await page.goto("/projects/disknee");
+    await waitForPageReady(page);
+    const video = page.locator(".details-video video");
+    await expect(video).not.toBeInViewport();
+    await expect(video).not.toHaveAttribute("src", /.+/);
+    await video.scrollIntoViewIfNeeded();
+    await expect(video).toHaveAttribute("src", "/projects/disknee/video.mp4");
+    await expect
+      .poll(() => video.evaluate((el: HTMLVideoElement) => el.currentTime))
+      .toBeGreaterThan(0);
+    await video.click();
+    await expect(page.getByRole("dialog").locator("video")).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+  });
+
+  test("project previews pause on exit and respect reduced motion", async ({
+    page,
+  }) => {
+    await enableMotion(page);
+    await page.goto("/");
+    await waitForPageReady(page);
+    await page.keyboard.press("Escape");
+    const card = page.locator(".project-card-item").first();
+    const video = card.locator("video");
+    await card.hover();
+    await expect(video).toHaveJSProperty("paused", false);
+    await page.mouse.move(1, 1);
+    await expect(video).toHaveJSProperty("paused", true);
+    await card.hover();
+    await expect(video).toHaveJSProperty("paused", false);
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await expect(video).toHaveCount(0);
+    await page.mouse.move(1, 1);
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await expect(page.locator("html")).toHaveCSS("scroll-behavior", "smooth");
+    await expect(video).toHaveCount(0);
+    await card.focus();
+    await expect(video).toHaveJSProperty("paused", false);
+  });
 });

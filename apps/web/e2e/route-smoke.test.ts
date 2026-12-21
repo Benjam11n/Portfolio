@@ -12,13 +12,7 @@ const CONSOLE_ERROR_ALLOWLIST = [
   /_vercel\/insights\/script\.js/i,
 ];
 
-const HOME_SECTION_HEADINGS = [
-  "About Me",
-  "Experience",
-  "Projects",
-  "Stacks & Skills",
-  "Contact",
-];
+const HOME_SECTION_HEADINGS = ["About Me", "Experience", "Projects", "Contact"];
 
 const routeChecks = [
   {
@@ -158,27 +152,6 @@ test.describe("Route smoke", () => {
       page.getByText(/local-first desktop habit tracker/i)
     ).toBeVisible();
     expectNoAppErrors(messages);
-  });
-
-  test("custom cursor appears over project cards", async ({ page }) => {
-    await page.goto("/");
-    await waitForPageReady(page);
-    await page.waitForTimeout(1600);
-
-    const projectCard = page
-      .locator(".project-card-item[data-hover-cursor]")
-      .first();
-    await projectCard.scrollIntoViewIfNeeded();
-    const cardBox = await projectCard.boundingBox();
-    expect(cardBox).not.toBeNull();
-    await page.mouse.move(
-      (cardBox?.x ?? 0) + (cardBox?.width ?? 0) / 2,
-      (cardBox?.y ?? 0) + (cardBox?.height ?? 0) / 2
-    );
-
-    const cursorOverlay = page.locator("[data-hover-cursor-overlay]");
-    await expect(cursorOverlay).toHaveAttribute("data-active", "true");
-    await expect(cursorOverlay.getByText("View project")).toBeVisible();
   });
 });
 

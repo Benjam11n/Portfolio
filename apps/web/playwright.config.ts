@@ -7,7 +7,7 @@ const playwrightArtifactsDir =
   process.env.PLAYWRIGHT_ARTIFACTS_DIR ||
   path.join(tmpdir(), "portfolio-playwright");
 const playwrightPort = Number(process.env.PLAYWRIGHT_PORT || 3100);
-const playwrightBaseURL = `http://localhost:${playwrightPort}`;
+const playwrightBaseURL = `http://127.0.0.1:${playwrightPort}`;
 
 export default defineConfig({
   forbidOnly: !!process.env.CI,
@@ -46,7 +46,7 @@ export default defineConfig({
     trace: "on-first-retry",
   },
   webServer: {
-    command: `PLAYWRIGHT_TEST=1 PORT=${playwrightPort} pnpm dev`,
+    command: `pnpm build && pnpm start --hostname 127.0.0.1 --port ${playwrightPort}`,
     reuseExistingServer: !process.env.CI,
     timeout: 120 * 1000,
     url: playwrightBaseURL,

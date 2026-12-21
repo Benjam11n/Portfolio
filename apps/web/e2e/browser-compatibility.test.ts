@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import type { BrowserName, Locator, Page } from "@playwright/test";
 
-import { waitForPageReady } from "./fixtures";
+import { enableMotion, waitForPageReady } from "./fixtures";
 
 const VIEWPORT = { height: 900, width: 1440 };
 const STATE_SETTLE_MS = 700;
@@ -14,12 +14,7 @@ const SCREENSHOT_OPTIONS = {
 };
 
 const prepareHomepage = async (page: Page, browserName: BrowserName) => {
-  await page.addInitScript(() => {
-    Object.defineProperty(navigator, "hardwareConcurrency", {
-      configurable: true,
-      value: 2,
-    });
-  });
+  await enableMotion(page);
   await page.goto("/");
   await waitForPageReady(page);
   await page.evaluate(() => document.fonts.ready);
@@ -36,10 +31,7 @@ const prepareHomepage = async (page: Page, browserName: BrowserName) => {
         scroll-behavior: auto !important;
       }
 
-      canvas,
-      video,
-      [data-hover-cursor-overlay],
-      body > div.fixed.bottom-4.right-4 {
+      video {
         visibility: hidden !important;
       }
     `,
@@ -88,24 +80,9 @@ test.describe("Cross-browser compatibility", () => {
     page,
   }) => {
     await prepareHomepage(page, browserName);
-    await page.waitForTimeout(1600);
 
     const projectCard = page.locator(".project-card-item").first();
     await settleElement(projectCard);
-
-    const interactiveCards = page.locator("[role='presentation']");
-    const cursorOverlay = page.locator("[data-hover-cursor-overlay]");
-
-    if (browserName === "webkit") {
-      await expect(interactiveCards).toHaveCount(0);
-      await expect(cursorOverlay).toHaveCount(0);
-    } else {
-      expect(await interactiveCards.count()).toBeGreaterThan(0);
-      await expect(cursorOverlay).toBeAttached();
-      await projectCard.hover();
-      await expect(cursorOverlay).toHaveAttribute("data-active", "true");
-      await expect(cursorOverlay.getByText("View project")).toBeAttached();
-    }
 
     const themeToggle = page.getByRole("button", { name: /toggle theme/i });
     const initialTheme = await page.locator("html").getAttribute("class");
@@ -201,35 +178,6 @@ test.describe("Cross-browser compatibility", () => {
     await expect(projectCard).toBeVisible();
     await expect(projectCard).toHaveScreenshot(
       "project-idle.png",
-      SCREENSHOT_OPTIONS
-    );
-  });
-
-  test("keeps certification card visible after hover", async ({
-    browserName,
-    page,
-  }) => {
-    await prepareHomepage(page, browserName);
-
-    const certificationCard = page.locator(".cert-card").first();
-    await settleElement(certificationCard);
-    await warmHoverState(certificationCard);
-
-    await expect(certificationCard).toHaveScreenshot(
-      "certification-idle.png",
-      SCREENSHOT_OPTIONS
-    );
-    await certificationCard.hover();
-    await page.waitForTimeout(STATE_SETTLE_MS);
-    await expect(certificationCard).toHaveScreenshot(
-      "certification-hover.png",
-      SCREENSHOT_OPTIONS
-    );
-
-    await movePointerAway(page);
-    await expect(certificationCard).toBeVisible();
-    await expect(certificationCard).toHaveScreenshot(
-      "certification-idle.png",
       SCREENSHOT_OPTIONS
     );
   });

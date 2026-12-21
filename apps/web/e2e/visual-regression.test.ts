@@ -15,10 +15,7 @@ const prepareStablePage = async (page: Page) => {
         caret-color: transparent !important;
       }
 
-      canvas,
-      video,
-      [data-hover-cursor-overlay],
-      body > div.fixed.bottom-4.right-4 {
+      video {
         visibility: hidden !important;
       }
     `,
@@ -91,7 +88,7 @@ test.describe("Visual regression", () => {
     await expect(footer).toHaveScreenshot("footer.png", {
       animations: "disabled",
       caret: "hide",
-      mask: [footer.getByText(/GMT[+-]?\d*/)],
+      mask: [footer.getByText(/\d{1,2}:\d{2} (AM|PM)/)],
       maxDiffPixels: 250,
     });
   });
