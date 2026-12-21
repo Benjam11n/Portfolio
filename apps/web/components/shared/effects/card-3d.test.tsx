@@ -59,28 +59,17 @@ describe(Card3D, () => {
     expect(screen.getByText("Content")).toBeVisible();
   });
 
-  it("uses subtle variant defaults without glare and lets explicit props override them", () => {
-    const { container, rerender } = render(
-      <Card3D variant="subtle">
-        <span>Content</span>
-      </Card3D>
-    );
-
-    expect(
-      container.querySelector(".mix-blend-plus-lighter")
-    ).not.toBeInTheDocument();
-
-    rerender(
-      <Card3D glare thickness={24} variant="subtle">
-        <span>Content</span>
-      </Card3D>
-    );
-
+  it.each([
+    ["compact", 2],
+    ["standard", 5],
+    ["text", 4],
+  ] as const)("renders the %s card depth and glare", (variant, offset) => {
+    const { container } = render(<Card3D variant={variant}>Content</Card3D>);
     expect(
       container.querySelector(".mix-blend-plus-lighter")
     ).toBeInTheDocument();
     expect(
-      container.querySelector('[style*="translateY(12px)"]')
+      container.querySelector(`[style*="translateY(${offset}px)"]`)
     ).toBeInTheDocument();
   });
 });

@@ -17,9 +17,7 @@ if (typeof window !== "undefined") {
 
 interface UseAboutAnimationOptions {
   containerRef: RefObject<HTMLDivElement | null>;
-  shouldReduceMotion: boolean;
-  shouldSkipEntranceAnimation: boolean;
-  skipAnimations: boolean;
+  skip: boolean;
 }
 
 const imageRotation = (index: number) => (index === 0 ? -6 : 3);
@@ -106,43 +104,24 @@ const animateAboutParallax = (
 
 export const useAboutAnimation = ({
   containerRef,
-  shouldReduceMotion,
-  shouldSkipEntranceAnimation,
-  skipAnimations,
+  skip,
 }: UseAboutAnimationOptions) => {
   useGSAP(
     () => {
-      const mm = gsapCore.matchMedia();
-
-      mm.add(
-        {
-          isDesktop: "(min-width: 768px)",
-          isMobile: "(max-width: 767px)",
-        },
-        (context) => {
-          const { isDesktop } = context.conditions as { isDesktop: boolean };
-
-          if (
-            shouldReduceMotion ||
-            shouldSkipEntranceAnimation ||
-            skipAnimations
-          ) {
-            showAboutContent();
-            return;
-          }
-
-          animateAboutContent(containerRef, isDesktop);
+      if (skip) {
+        showAboutContent();
+        return;
+      }
+      const media = gsapCore.matchMedia();
+      media.add(
+        { desktop: "(min-width: 768px)", mobile: "(max-width: 767px)" },
+        ({ conditions }) => {
+          animateAboutContent(containerRef, Boolean(conditions?.desktop));
           animateAboutParallax(containerRef);
         }
       );
+      return () => media.revert();
     },
-    {
-      dependencies: [
-        shouldReduceMotion,
-        shouldSkipEntranceAnimation,
-        skipAnimations,
-      ],
-      scope: containerRef,
-    }
+    { dependencies: [skip], revertOnUpdate: true, scope: containerRef }
   );
 };

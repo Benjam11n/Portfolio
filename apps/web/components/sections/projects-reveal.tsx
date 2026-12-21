@@ -3,7 +3,6 @@
 import { useRef } from "react";
 import type { ReactNode } from "react";
 
-import { useAnimationSkipContext } from "@/lib/contexts/animation-skip-context";
 import { useScrollReveal } from "@/lib/hooks/animation/use-scroll-reveal";
 import type { RevealStep } from "@/lib/hooks/animation/use-scroll-reveal";
 import { useShouldSkipEntranceAnimation } from "@/lib/hooks/animation/use-should-skip-entrance-animation";
@@ -29,10 +28,9 @@ const PROJECT_REVEAL_STEPS: RevealStep[] = [
 export const ProjectsReveal = ({ children }: ProjectsRevealProps) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const shouldSkipEntranceAnimation = useShouldSkipEntranceAnimation();
-  const { skipAnimations } = useAnimationSkipContext();
 
   useScrollReveal(containerRef, PROJECT_REVEAL_STEPS, {
-    skipAnimations: shouldSkipEntranceAnimation || skipAnimations,
+    skipAnimations: shouldSkipEntranceAnimation,
     start: "top 80%",
   });
 

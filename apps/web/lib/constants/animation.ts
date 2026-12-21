@@ -10,16 +10,12 @@
 export const ANIMATION_DURATION = {
   /** Long transition duration (800ms) - use sparingly */
   LONG: 800,
-  /** Maximum duration for non-user-initiated animations (2 seconds) */
-  MAX: 2000,
   /** Medium-fast transition duration (500ms) */
   MEDIUM_FAST: 500,
   /** Medium-slow transition duration (700ms) */
   MEDIUM_SLOW: 700,
   /** Quick micro-interaction duration (300ms) */
   QUICK: 300,
-  /** Short transition duration (350ms) */
-  SHORT: 350,
   /** Standard transition duration (600ms) - most commonly used */
   STANDARD: 600,
 } as const;
@@ -33,8 +29,6 @@ export const ANIMATION_EASING = {
   BACK_MEDIUM: "back.out(1.5)",
   /** Strong overshoot for high emphasis */
   BACK_STRONG: "back.out(2)",
-  /** Subtle overshoot for emphasis */
-  BACK_SUBTLE: "back.out(1.2)",
   /** Default easing - smooth deceleration (most common) */
   DEFAULT: "power4.out",
   /** Elastic bounce effect for playful interactions */
@@ -56,6 +50,4 @@ export const ANIMATION_STAGGER = {
   SLOW: 0.15,
   /** Standard stagger for most sequences */
   STANDARD: 0.1,
-  /** Very slow stagger for dramatic reveals */
-  VERY_SLOW: 0.2,
 } as const;

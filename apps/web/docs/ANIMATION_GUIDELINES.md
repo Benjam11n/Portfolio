@@ -7,7 +7,6 @@ guide attention or confirm interaction without delaying access to content.
 
 - Use GSAP for timelines, scroll reveals, and imperative effects.
 - Use Framer Motion for component state and layout transitions.
-- Use React Three Fiber only for effects that need WebGL.
 - Reuse `ANIMATION_DURATION`, `ANIMATION_EASING`, and `ANIMATION_STAGGER` from
   `@/lib/constants/animation` when they fit.
 
@@ -29,31 +28,19 @@ reused.
 
 ## Reduced and skipped motion
 
-Use `useShouldReduceMotion` for the app-level motion decision. OS reduced-motion
-preference maps directly to the low visual-performance tier, so those users see
-the final state immediately. Disable parallax, tilt, particles, and continuous
-movement where practical.
+Use `useShouldReduceMotion` for the app-level motion decision. Show the final state immediately for users who prefer reduced motion, enable data saver, or use lower-powered devices.
 
 The global `AnimationSkipContext` toggles skipped animation with Escape.
 Features using it must render their final state and stop ongoing work when
 `skipAnimations` is true.
 
-Use `useVisualPerformanceTier` for tiered visual quality. Use
-`useShouldReduceMotion` when an animation only needs a binary stop-motion
-decision; it returns `true` for the low tier.
-
 ## Performance
 
 - Target smooth interaction and avoid long main-thread tasks.
 - Pause off-screen, hidden, or inactive continuous effects.
-- Prefer demand rendering for Three.js scenes.
-- Keep shader resolution and update frequency as low as visual quality allows.
 - Measure complex changes on representative desktop and mobile hardware.
 
-Current dither background uses demand rendering. High-tier devices render at
-`dpr={0.35}` and 12 FPS; medium-tier devices use `dpr={0.25}` and 8 FPS. The
-low tier does not mount the dither. It pauses when inactive, disabled, reduced,
-or globally skipped. Run `pnpm homepage:media-check` when changing homepage
+Run `pnpm homepage:media-check` when changing homepage
 visual assets.
 
 ## Review checklist

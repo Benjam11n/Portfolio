@@ -3,19 +3,11 @@ import type { RefObject } from "react";
 import { AboutImageCard } from "@/components/features/about/about-image-card";
 
 interface AboutImagesProps {
-  image1Error: boolean;
-  image2Error: boolean;
-  onImage1Error: () => void;
-  onImage2Error: () => void;
   profileImageRef: RefObject<HTMLDivElement | null>;
   profileImageSrc: string;
 }
 
 export const AboutImages = ({
-  image1Error,
-  image2Error,
-  onImage1Error,
-  onImage2Error,
   profileImageRef,
   profileImageSrc,
 }: AboutImagesProps) => (
@@ -26,8 +18,7 @@ export const AboutImages = ({
         className="about-image relative h-20 w-20 rotate-6 overflow-hidden rounded-xl border border-border bg-secondary shadow-lg sm:h-32 sm:w-32"
         fallback="Photo"
         imageRef={profileImageRef}
-        onError={onImage1Error}
-        src={image1Error ? "" : profileImageSrc}
+        src={profileImageSrc}
       />
     </div>
 
@@ -36,8 +27,7 @@ export const AboutImages = ({
         alt="Hero Image"
         className="about-image relative h-20 w-20 rotate-3 overflow-hidden rounded-xl border-4 border-card bg-card shadow-xl sm:h-32 sm:w-32"
         fallback="Hero Image"
-        onError={onImage2Error}
-        src={image2Error ? "" : "/hero.avif"}
+        src="/hero.avif"
       />
     </div>
   </div>

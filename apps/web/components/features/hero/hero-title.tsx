@@ -1,10 +1,13 @@
 import { BadgeCheck } from "lucide-react";
 
-interface HeroTitleProps {
-  characters: { char: string; key: string }[];
-}
+import { HERO_CONTENT } from "@/lib/constants/hero";
 
-export const HeroTitle = ({ characters }: HeroTitleProps) => (
+const characters = Array.from(HERO_CONTENT.name, (char, position) => ({
+  char,
+  key: position,
+}));
+
+export const HeroTitle = () => (
   <div className="mb-2 flex items-center gap-2">
     <h1 className="hero-name flex overflow-hidden font-bold text-foreground text-xl tracking-tight sm:text-2xl">
       {characters.map(({ char, key }) => (

@@ -1,98 +1,42 @@
 "use client";
 
-import gsapCore from "gsap";
+import gsap from "gsap";
 import { useTheme } from "next-themes";
-import { useEffect, useRef } from "react";
-import type { RefObject } from "react";
+import { useEffect, useRef, type RefObject } from "react";
 
-import { useHasHydrated } from "@/lib/hooks/ui/use-has-hydrated";
+import { useHasHydrated } from "./use-has-hydrated";
 
-const DARK_PROFILE_IMAGE_SRC = "/benjamin.avif";
-const LIGHT_PROFILE_IMAGE_SRC = "/benjamin-light.avif";
-
-interface UseProfileImageSourceOptions {
+interface ProfileOptions {
   animationRef?: RefObject<HTMLElement | null>;
   shouldReduceMotion?: boolean;
 }
 
-const getProfileImageSource = (theme?: string) => {
-  if (theme === "light") {
-    return LIGHT_PROFILE_IMAGE_SRC;
-  }
-
-  return DARK_PROFILE_IMAGE_SRC;
-};
-
-const shouldAnimateThemeChange = ({
-  animationRef,
-  currentTheme,
-  shouldReduceMotion,
-  previousTheme,
-}: {
-  animationRef?: RefObject<HTMLElement | null>;
-  currentTheme: string;
-  shouldReduceMotion: boolean;
-  previousTheme: string | null;
-}) =>
-  Boolean(animationRef?.current) &&
-  Boolean(previousTheme) &&
-  previousTheme !== currentTheme &&
-  !shouldReduceMotion;
-
-const animateProfileImageThemeChange = (element: HTMLElement) => {
-  gsapCore.fromTo(
-    element,
-    {
-      autoAlpha: 0.8,
-      scale: 0.96,
-      y: 4,
-    },
-    {
-      autoAlpha: 1,
-      duration: 0.28,
-      ease: "power2.out",
-      overwrite: "auto",
-      scale: 1,
-      y: 0,
-    }
-  );
-};
-
 export const useProfileImageSource = ({
   animationRef,
-  shouldReduceMotion = false,
-}: UseProfileImageSourceOptions = {}) => {
+  shouldReduceMotion,
+}: ProfileOptions = {}) => {
   const { resolvedTheme } = useTheme();
-  const hasHydrated = useHasHydrated();
-  const previousThemeRef = useRef<string | null>(null);
-
+  const hydrated = useHasHydrated();
+  const light = hydrated && resolvedTheme === "light";
+  const previous = useRef<boolean | null>(null);
   useEffect(() => {
-    if (!hasHydrated) {
-      return;
+    if (!hydrated) return;
+    const changed = previous.current !== null && previous.current !== light;
+    previous.current = light;
+    if (changed && !shouldReduceMotion && animationRef?.current) {
+      gsap.fromTo(
+        animationRef.current,
+        { autoAlpha: 0.8, scale: 0.96, y: 4 },
+        {
+          autoAlpha: 1,
+          duration: 0.28,
+          ease: "power2.out",
+          overwrite: "auto",
+          scale: 1,
+          y: 0,
+        }
+      );
     }
-
-    const currentTheme = resolvedTheme ?? "dark";
-    const previousTheme = previousThemeRef.current;
-
-    previousThemeRef.current = currentTheme;
-
-    if (
-      !shouldAnimateThemeChange({
-        animationRef,
-        currentTheme,
-        previousTheme,
-        shouldReduceMotion,
-      })
-    ) {
-      return;
-    }
-
-    animateProfileImageThemeChange(animationRef?.current as HTMLElement);
-  }, [animationRef, hasHydrated, shouldReduceMotion, resolvedTheme]);
-
-  if (!hasHydrated) {
-    return DARK_PROFILE_IMAGE_SRC;
-  }
-
-  return getProfileImageSource(resolvedTheme);
+  }, [animationRef, hydrated, light, shouldReduceMotion]);
+  return light ? "/benjamin-light.avif" : "/benjamin.avif";
 };

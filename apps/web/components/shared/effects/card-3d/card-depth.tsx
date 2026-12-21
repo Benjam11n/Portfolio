@@ -1,14 +1,6 @@
-interface CardDepthProps {
-  primaryEdgeColor: string;
-  secondaryEdgeColor: string;
-  thickness: number;
-}
-
-export const CardDepth = ({
-  primaryEdgeColor,
-  secondaryEdgeColor,
-  thickness,
-}: CardDepthProps) => {
+const primaryEdgeColor = "hsl(var(--muted))";
+const secondaryEdgeColor = "hsl(var(--muted-foreground) / 0.3)";
+export const CardDepth = ({ thickness }: { thickness: number }) => {
   const halfThickness = thickness / 2;
 
   return (

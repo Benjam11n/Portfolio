@@ -2,20 +2,12 @@
 
 import { useState } from "react";
 
-interface UseShouldSkipEntranceAnimationOptions {
-  thresholdMs?: number;
-}
+import { useAnimationSkipContext } from "@/lib/contexts/animation-skip-context";
 
-export const useShouldSkipEntranceAnimation = ({
-  thresholdMs = 1200,
-}: UseShouldSkipEntranceAnimationOptions = {}): boolean => {
-  const [shouldSkipEntranceAnimation] = useState(() => {
-    if (typeof window === "undefined" || typeof performance === "undefined") {
-      return false;
-    }
-
-    return performance.now() > thresholdMs;
-  });
-
-  return shouldSkipEntranceAnimation;
+export const useShouldSkipEntranceAnimation = (thresholdMs = 1200) => {
+  const skip = useAnimationSkipContext();
+  const [mountedLate] = useState(
+    () => typeof window !== "undefined" && performance.now() > thresholdMs
+  );
+  return skip || mountedLate;
 };

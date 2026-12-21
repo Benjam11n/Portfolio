@@ -3,9 +3,16 @@
 import { useRef } from "react";
 import type { ReactNode } from "react";
 
-import { useAnimationSkipContext } from "@/lib/contexts/animation-skip-context";
 import { useScrollReveal } from "@/lib/hooks/animation/use-scroll-reveal";
 import { useShouldSkipEntranceAnimation } from "@/lib/hooks/animation/use-should-skip-entrance-animation";
+
+const EXPERIENCE_STEPS = [
+  {
+    from: { autoAlpha: 0, y: 30 },
+    target: ".experience-item",
+    to: { autoAlpha: 1, duration: 0.5, stagger: 0.15, y: 0 },
+  },
+];
 
 interface ExperienceRevealProps {
   children: ReactNode;
@@ -14,14 +21,10 @@ interface ExperienceRevealProps {
 export const ExperienceReveal = ({ children }: ExperienceRevealProps) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const shouldSkipEntranceAnimation = useShouldSkipEntranceAnimation();
-  const { skipAnimations } = useAnimationSkipContext();
 
-  useScrollReveal(containerRef, ".experience-item", {
-    duration: 0.5,
-    skipAnimations: shouldSkipEntranceAnimation || skipAnimations,
-    stagger: 0.15,
+  useScrollReveal(containerRef, EXPERIENCE_STEPS, {
+    skipAnimations: shouldSkipEntranceAnimation,
     start: "top 80%",
-    y: 30,
   });
 
   return (

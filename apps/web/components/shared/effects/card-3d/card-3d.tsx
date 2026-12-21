@@ -2,88 +2,83 @@
 
 import type { ReactNode } from "react";
 
-import { AnimatedCard } from "@/components/shared/effects/card-3d/animated-card";
-import {
-  useCard3DHandlers,
-  useCardRefs,
-} from "@/components/shared/effects/card-3d/hooks";
-import { StaticCard } from "@/components/shared/effects/card-3d/static-card";
-import type { Card3DVariant } from "@/components/shared/effects/card-3d/types";
-import { getCardSettings } from "@/components/shared/effects/card-3d/utils";
 import { useShouldReduceMotion } from "@/lib/hooks/performance/use-should-reduce-motion";
 import { useIsSafari } from "@/lib/hooks/utils/use-is-safari";
 import { useMobileDetection } from "@/lib/hooks/utils/use-mobile-detection";
+import { cn } from "@/lib/utils";
+
+import { CardDepth } from "./card-depth";
+import type { CardVariant } from "./constants";
+import { CARD_VARIANTS } from "./constants";
+import { useCardTilt } from "./hooks";
 
 interface Card3DProps {
   children: ReactNode;
-  variant?: Card3DVariant;
-  thickness?: number;
-  sideColor?: string;
-  rotationIntensity?: number;
-  parallaxIntensity?: number;
-  glare?: boolean;
-  glareIntensity?: number;
-  shadow?: boolean;
+  variant?: CardVariant;
   className?: string;
   containerClassName?: string;
 }
 
-export const Card3D = ({
-  children,
-  variant,
-  thickness,
-  sideColor,
-  rotationIntensity,
-  parallaxIntensity,
-  glare,
-  glareIntensity,
-  shadow = true,
-  className,
-  containerClassName,
-}: Card3DProps) => {
-  const refs = useCardRefs();
-  const shouldReduceMotion = useShouldReduceMotion();
+export const Card3D = (props: Card3DProps) => {
+  const reduceMotion = useShouldReduceMotion();
   const isSafari = useIsSafari();
   const isMobile = useMobileDetection();
-  const shouldDisable3D = shouldReduceMotion || isMobile || isSafari;
-  const settings = getCardSettings({
-    glare,
-    glareIntensity,
-    parallaxIntensity,
-    rotationIntensity,
-    thickness,
-    variant,
-  });
-  const handlers = useCard3DHandlers({
-    refs,
-    settings,
-    shouldDisable3D,
-  });
-
-  if (shouldDisable3D) {
+  if (reduceMotion || isMobile || isSafari) {
     return (
-      <StaticCard
-        className={className}
-        containerClassName={containerClassName}
-        shadow={shadow}
-      >
-        {children}
-      </StaticCard>
+      <div className={cn("relative h-full w-full", props.containerClassName)}>
+        <div
+          className={cn(
+            "relative h-full w-full overflow-hidden rounded-xl bg-card shadow-xl",
+            props.className
+          )}
+        >
+          {props.children}
+        </div>
+      </div>
     );
   }
+  return <AnimatedCard {...props} />;
+};
 
+const AnimatedCard = ({
+  children,
+  className,
+  containerClassName,
+  variant = "standard",
+}: Card3DProps) => {
+  const { cardRef, contentRef, glareRef, handleMouseMove, handleMouseLeave } =
+    useCardTilt(variant);
   return (
-    <AnimatedCard
-      className={className}
-      containerClassName={containerClassName}
-      handlers={handlers}
-      shouldReduceMotion={shouldReduceMotion}
-      refs={refs}
-      settings={settings}
-      shadow={shadow}
-      sideColor={sideColor}
+    <div
+      className={cn("relative h-full w-full", containerClassName)}
+      onMouseLeave={handleMouseLeave}
+      onMouseMove={handleMouseMove}
+      role="presentation"
+      style={{ perspective: 1000 }}
     >
-      {children}
-    </AnimatedCard>
+      <div
+        className="relative h-full w-full rounded-xl transition-shadow hover:shadow-2xl"
+        ref={cardRef}
+        style={{ transformStyle: "preserve-3d" }}
+      >
+        <div
+          className={cn(
+            "relative h-full w-full overflow-hidden rounded-xl bg-card",
+            className
+          )}
+          style={{ backfaceVisibility: "hidden" }}
+        >
+          <div className="relative z-10 h-full w-full" ref={contentRef}>
+            {children}
+          </div>
+          <div
+            className="pointer-events-none absolute top-1/2 left-1/2 size-[250%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.2)_0%,transparent_50%)] opacity-0 mix-blend-plus-lighter"
+            ref={glareRef}
+            style={{ transform: "translateZ(1px)" }}
+          />
+        </div>
+        <CardDepth thickness={CARD_VARIANTS[variant].thickness} />
+      </div>
+    </div>
   );
 };
