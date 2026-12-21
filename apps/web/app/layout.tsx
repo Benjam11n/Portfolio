@@ -10,23 +10,8 @@ import "./globals.css";
 
 const satoshi = localFont({
   display: "swap",
-  src: [
-    {
-      path: "../public/fonts/satoshi/satoshi-400.woff2",
-      style: "normal",
-      weight: "400",
-    },
-    {
-      path: "../public/fonts/satoshi/satoshi-500.woff2",
-      style: "normal",
-      weight: "500",
-    },
-    {
-      path: "../public/fonts/satoshi/satoshi-700.woff2",
-      style: "normal",
-      weight: "700",
-    },
-  ],
+  src: "./fonts/Satoshi-Variable.woff2",
+  weight: "300 900",
   variable: "--font-sans",
 });
 
