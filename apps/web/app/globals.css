@@ -134,6 +134,12 @@
 }
 
 @layer base {
+  @media (prefers-reduced-motion: no-preference) {
+    html[data-scroll-behavior="smooth"] {
+      scroll-behavior: smooth;
+    }
+  }
+
   html {
     scrollbar-gutter: stable;
   }
@@ -160,75 +166,6 @@
     text-wrap: balance;
   }
 
-  .selective-hover-cursor-layer {
-    position: fixed;
-    top: 0;
-    left: 0;
-    z-index: 70;
-    pointer-events: none;
-    opacity: 0;
-    transition:
-      opacity 0.16s ease,
-      transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-    will-change: transform, opacity;
-  }
-
-  .selective-hover-cursor {
-    box-sizing: border-box;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 18px;
-    min-width: 18px;
-    height: 18px;
-    padding-inline: 0;
-    overflow: hidden;
-    font-size: 0;
-    font-weight: 600;
-    line-height: 1;
-    color: hsl(var(--primary-foreground));
-    letter-spacing: 0.02em;
-    white-space: nowrap;
-    background: hsl(var(--primary));
-    border: 1px solid hsl(var(--primary));
-    border-radius: 9999px;
-    backdrop-filter: blur(2px);
-    transition:
-      width 0.26s cubic-bezier(0.22, 1, 0.36, 1),
-      min-width 0.26s cubic-bezier(0.22, 1, 0.36, 1),
-      height 0.24s cubic-bezier(0.4, 0, 0.2, 1),
-      padding 0.24s cubic-bezier(0.4, 0, 0.2, 1);
-    will-change: width, height, padding;
-  }
-
-  .selective-hover-cursor span {
-    display: block;
-    font-size: 10px;
-    opacity: 0;
-    transform: translateY(4px) scale(0.92);
-    transition:
-      opacity 0.16s ease,
-      transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
-    will-change: transform, opacity;
-  }
-
-  .selective-hover-cursor span[data-visible="true"] {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-
-  .selective-hover-cursor-icon {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-  }
-
-  .selective-hover-cursor-icon[data-visible="true"] {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-
   /* Safe area utilities for notched devices */
   .pt-safe {
     padding-top: env(safe-area-inset-top);
@@ -253,5 +190,25 @@
   .p-safe {
     padding: env(safe-area-inset-top) env(safe-area-inset-right)
       env(safe-area-inset-bottom) env(safe-area-inset-left);
+  }
+}
+
+.shift-button [data-char] {
+  position: relative;
+  display: inline-block;
+  white-space: pre;
+  transition: translate 200ms ease-in-out;
+}
+
+.shift-button [data-char]::after {
+  position: absolute;
+  top: 120%;
+  left: 0;
+  content: attr(data-char);
+}
+
+@media (hover: hover) {
+  .shift-button:hover [data-char] {
+    translate: 0 -120%;
   }
 }

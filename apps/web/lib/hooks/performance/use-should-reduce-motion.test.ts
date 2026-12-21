@@ -1,22 +1,42 @@
-import { renderHook } from "@testing-library/react";
+import { act, renderHook } from "@testing-library/react";
 
 import { useShouldReduceMotion } from "./use-should-reduce-motion";
-import { useVisualPerformanceTier } from "./use-visual-performance-tier";
-
-vi.mock(import("./use-visual-performance-tier"), () => ({
-  useVisualPerformanceTier: vi.fn(),
-}));
 
 describe(useShouldReduceMotion, () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.restoreAllMocks();
+  });
+
   it.each([
-    ["high", false],
-    ["medium", false],
-    ["low", true],
-  ] as const)("maps the %s tier to %s", (tier, expected) => {
-    vi.mocked(useVisualPerformanceTier).mockReturnValue(tier);
-
+    { hardwareConcurrency: 4 },
+    { deviceMemory: 4 },
+    { connection: { saveData: true } },
+  ])("reduces motion for %o", (signals) => {
+    vi.stubGlobal("navigator", signals);
     const { result } = renderHook(() => useShouldReduceMotion());
+    expect(result.current).toBeTruthy();
+  });
 
-    expect(result.current).toBe(expected);
+  it("responds to motion preference changes and cleans up", () => {
+    vi.stubGlobal("navigator", { deviceMemory: 8, hardwareConcurrency: 8 });
+    const media = Object.assign(new EventTarget(), { matches: false });
+    const add = vi.spyOn(media, "addEventListener");
+    const remove = vi.spyOn(media, "removeEventListener");
+    vi.spyOn(window, "matchMedia").mockReturnValue(media as MediaQueryList);
+    const { result, unmount } = renderHook(() => useShouldReduceMotion());
+    const second = renderHook(() => useShouldReduceMotion());
+    expect(add).toHaveBeenCalledTimes(1);
+    expect(result.current).toBeFalsy();
+    act(() => {
+      media.matches = true;
+      media.dispatchEvent(new Event("change"));
+    });
+    expect(result.current).toBeTruthy();
+    expect(second.result.current).toBeTruthy();
+    second.unmount();
+    expect(remove).not.toHaveBeenCalled();
+    unmount();
+    expect(remove).toHaveBeenCalledWith("change", expect.any(Function));
   });
 });

@@ -52,7 +52,6 @@ export const ScrollLink = forwardRef<HTMLAnchorElement, ScrollLinkProps>(
 
         event.preventDefault();
         targetElement.scrollIntoView({
-          behavior: "smooth",
           block: "start",
         });
       },

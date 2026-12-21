@@ -2,14 +2,6 @@ import { render, screen } from "@testing-library/react";
 
 import { ShiftButton } from "./shift-button";
 
-vi.mock(import("@/components/effects/shift-text") as unknown as string, () => ({
-  ShiftText: ({ children }: { children: React.ReactNode }) => children,
-  useShiftAnimation: () => ({
-    animateIn: vi.fn(),
-    animateOut: vi.fn(),
-  }),
-}));
-
 describe(ShiftButton, () => {
   it("renders a link with its provided destination and label", () => {
     render(<ShiftButton href="/test">Link Button</ShiftButton>);

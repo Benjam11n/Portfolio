@@ -1,5 +1,5 @@
 import { vi } from "vitest";
-import "@testing-library/jest-dom";
+import "@testing-library/jest-dom/vitest";
 
 // Mock GSAP
 vi.mock("gsap", () => ({
@@ -61,33 +61,6 @@ class IntersectionObserverMock implements IntersectionObserver {
 }
 
 vi.stubGlobal("IntersectionObserver", IntersectionObserverMock);
-
-// Mock Canvas 2D context
-const mockCanvasContext = {
-  arc: vi.fn(),
-  beginPath: vi.fn(),
-  clearRect: vi.fn(),
-  drawImage: vi.fn(),
-  fill: vi.fn(),
-  fillRect: vi.fn(),
-  fillText: vi.fn(),
-  lineTo: vi.fn(),
-  measureText: vi.fn(() => ({ width: 0 })),
-  moveTo: vi.fn(),
-  restore: vi.fn(),
-  rotate: vi.fn(),
-  save: vi.fn(),
-  scale: vi.fn(),
-  stroke: vi.fn(),
-  translate: vi.fn(),
-};
-
-HTMLCanvasElement.prototype.getContext = ((type: string) => {
-  if (type === "2d") {
-    return mockCanvasContext as unknown as CanvasRenderingContext2D;
-  }
-  return null;
-}) as unknown as HTMLCanvasElement["getContext"];
 
 // Mock requestAnimationFrame
 vi.stubGlobal("requestAnimationFrame", (callback: FrameRequestCallback) =>

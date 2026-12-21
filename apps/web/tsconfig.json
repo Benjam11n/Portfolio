@@ -6,11 +6,7 @@
       "@repo/analytics": ["../../packages/analytics/index.tsx"],
       "@repo/analytics/*": ["../../packages/analytics/*"]
     },
-    "types": [
-      "@react-three/fiber",
-      "@testing-library/jest-dom",
-      "vitest/globals"
-    ],
+    "types": ["@testing-library/jest-dom/vitest", "vitest/globals"],
     "strictNullChecks": true
   },
   "include": [

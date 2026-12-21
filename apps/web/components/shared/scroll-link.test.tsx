@@ -44,7 +44,6 @@ describe(ScrollLink, () => {
 
     expect(querySelectorSpy).toHaveBeenCalledWith("#projects");
     expect(scrollIntoView).toHaveBeenCalledWith({
-      behavior: "smooth",
       block: "start",
     });
   });
