@@ -2,6 +2,7 @@ import { createMetadata } from "@repo/seo";
 import { Shield } from "lucide-react";
 
 import { SectionCard } from "@/components/shared/section-card";
+import { EMAIL } from "@/lib/constants/socials";
 
 export const metadata = createMetadata({
   description:
@@ -18,23 +19,17 @@ export default function PrivacyPage() {
           <p>What this site collects, why, and how to reach me.</p>
         </div>
         <div className="prose prose-sm dark:prose-invert max-w-none space-y-4 text-muted-foreground">
-          <p>Last updated: April 19, 2026</p>
+          <p>Last updated: December 21, 2026</p>
 
           <h3>1. What this policy covers</h3>
           <p>
             This policy explains how Benjamin Wang&apos;s portfolio site handles
-            personal information. If you browse the site, use the contact form,
-            or click outbound links, some information may be processed to run
-            the site, measure usage, and respond to messages.
+            personal information when you browse the site or follow links.
           </p>
 
           <h3>2. Information collected</h3>
           <p>This site may collect the following categories of information:</p>
           <ul className="list-disc pl-5">
-            <li>
-              Contact details you submit, such as your name and email address
-            </li>
-            <li>Message content you send through the contact form</li>
             <li>
               Technical and usage data, such as page views, browser details,
               device information, referrer data, and interaction events
@@ -48,7 +43,6 @@ export default function PrivacyPage() {
           <h3>3. How information is used</h3>
           <p>Information is used to:</p>
           <ul className="list-disc pl-5">
-            <li>Respond to inquiries sent through the contact form</li>
             <li>Operate, monitor, and improve the site</li>
             <li>Understand site usage and engagement</li>
             <li>Prevent spam, fraud, abuse, and excessive automated traffic</li>
@@ -57,15 +51,6 @@ export default function PrivacyPage() {
           <h3>4. Services used on this site</h3>
           <p>This site uses third-party services to deliver site features:</p>
           <ul className="list-disc pl-5">
-            <li>
-              <strong>Resend</strong> to deliver contact form submissions to the
-              site owner by email
-            </li>
-            <li>
-              <strong>Arcjet</strong> for bot detection, abuse prevention, and
-              rate limiting on sensitive actions such as contact form
-              submissions
-            </li>
             <li>
               <strong>Vercel Analytics</strong> for site analytics and event
               measurement
@@ -105,32 +90,19 @@ export default function PrivacyPage() {
             </a>
             .
           </p>
+          <h3>5. Email</h3>
           <p>
-            Resend privacy information:{" "}
-            <a
-              className="text-primary hover:underline"
-              href="https://resend.com/legal/privacy-policy"
-              rel="noopener noreferrer"
-              target="_blank"
-            >
-              Privacy Policy
-            </a>
-            .
-          </p>
-
-          <h3>5. Contact form details</h3>
-          <p>
-            If you send a message through the contact form, the submitted name,
-            email address, and message are used to respond to you. A hidden
-            honeypot field is also used to help detect automated spam.
+            The email link opens your email app. This site does not receive or
+            store your draft. If you send an email, I use your address and
+            message to respond.
           </p>
 
           <h3>6. Retention</h3>
           <p>
-            Contact form submissions may be kept for as long as needed to reply,
-            continue a conversation, maintain business records, or protect
-            against abuse. Analytics and security data retention may vary by
-            provider configuration.
+            Emails may be kept for as long as needed to reply, continue a
+            conversation, maintain business records, or protect against abuse.
+            Analytics and security data retention may vary by provider
+            configuration.
           </p>
 
           <h3>7. Sharing</h3>
@@ -143,9 +115,7 @@ export default function PrivacyPage() {
           <h3>8. Your choices and rights</h3>
           <p>
             Depending on where you live, you may have rights to request access
-            to, correction of, or deletion of personal information. You can also
-            choose not to use the contact form and instead reach out directly by
-            email or social links listed on the site.
+            to, correction of, or deletion of personal information.
           </p>
 
           <h3>9. Changes</h3>
@@ -156,13 +126,12 @@ export default function PrivacyPage() {
 
           <h3>10. Contact</h3>
           <p>
-            Questions or privacy requests can be sent through the site&apos;s
-            contact section or by email at{" "}
+            Questions or privacy requests can be sent by email at{" "}
             <a
               className="text-primary hover:underline"
-              href="mailto:youcanfindbenjamin@gmail.com"
+              href={`mailto:${EMAIL}`}
             >
-              youcanfindbenjamin@gmail.com
+              {EMAIL}
             </a>
             .
           </p>

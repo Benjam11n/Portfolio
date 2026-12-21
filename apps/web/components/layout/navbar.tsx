@@ -1,7 +1,5 @@
 "use client";
 
-import { useMemo } from "react";
-
 import { Magnetic } from "@/components/effects/magnetic";
 import { ScrollLink } from "@/components/shared/scroll-link";
 import { ThemeToggle } from "@/components/shared/theme-toggle";
@@ -15,19 +13,14 @@ import { useShouldReduceMotion } from "@/lib/hooks/performance/use-should-reduce
 import { useActiveSection } from "@/lib/hooks/ui/use-active-section";
 import { cn } from "@/lib/utils";
 
+const items = NAVITEMS.map((item) => ({
+  ...item,
+  id: item.href === ROUTES.HOME ? "hero" : item.href.slice(1),
+}));
+const sectionIds = items.map((item) => item.id);
+
 export const Navbar = () => {
   const shouldReduceMotion = useShouldReduceMotion();
-  const sectionIds = useMemo(
-    () =>
-      NAVITEMS.map((item) => {
-        if (item.href === ROUTES.HOME) {
-          return "hero";
-        }
-        return item.href.replace("#", "");
-      }),
-    []
-  );
-
   const activeSection = useActiveSection(sectionIds);
 
   return (
@@ -40,10 +33,8 @@ export const Navbar = () => {
             : "bg-secondary/80 backdrop-blur-lg"
         )}
       >
-        {NAVITEMS.map((item) => {
-          const isHome = item.href === ROUTES.HOME;
-          const itemId = isHome ? "hero" : item.href.replace("#", "");
-          const isActive = activeSection === itemId;
+        {items.map((item) => {
+          const isActive = activeSection === item.id;
 
           return (
             <Tooltip key={item.name}>

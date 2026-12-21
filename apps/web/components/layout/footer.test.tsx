@@ -13,30 +13,6 @@ describe(Footer, () => {
     vi.restoreAllMocks();
   });
 
-  it("renders the contact CTA with the in-page contact destination", () => {
-    render(<Footer />);
-
-    expect(screen.getByRole("link", { name: "Contact Me" })).toHaveAttribute(
-      "href",
-      "/#contact"
-    );
-    expect(
-      screen.getByRole("heading", { name: /have a question\?/i })
-    ).toBeInTheDocument();
-  });
-
-  it("omits the CTA when disabled", () => {
-    const { container } = render(<Footer showCta={false} />);
-
-    expect(
-      screen.queryByRole("link", { name: "Contact Me" })
-    ).not.toBeInTheDocument();
-    expect(
-      screen.queryByRole("heading", { name: /have a question\?/i })
-    ).not.toBeInTheDocument();
-    expect(container.querySelector(".border-t")).not.toBeInTheDocument();
-  });
-
   it("renders the navigation, social, and legal links with expected destinations", () => {
     render(<Footer />);
 
@@ -55,7 +31,7 @@ describe(Footer, () => {
       "href",
       "mailto:youcanfindbenjamin@gmail.com"
     );
-    expect(screen.getByRole("link", { name: "Github" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "GitHub" })).toHaveAttribute(
       "href",
       "https://github.com/Benjam11n"
     );

@@ -44,7 +44,7 @@ jobs:
         continue-on-error: true
         env:
           PLAYWRIGHT_ARTIFACTS_DIR: /tmp/portfolio-playwright/compatibility
-        run: pnpm --filter web test:e2e navigation.test.ts contact-form.test.ts browser-compatibility.test.ts
+        run: pnpm --filter web test:e2e navigation.test.ts contact.test.ts browser-compatibility.test.ts
 
       - name: Run Chromium project, visual, smoke, and performance tests
         id: chromium

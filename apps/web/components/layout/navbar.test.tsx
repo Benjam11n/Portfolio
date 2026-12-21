@@ -36,7 +36,7 @@ describe(Navbar, () => {
     mockShouldReduceMotion.mockReturnValue(false);
   });
 
-  it("removes backdrop blur in the low visual-performance tier", () => {
+  it("removes backdrop blur when motion is reduced", () => {
     mockShouldReduceMotion.mockReturnValue(true);
 
     render(<Navbar />);

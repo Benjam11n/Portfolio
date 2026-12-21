@@ -11,10 +11,6 @@ export default createVitestConfig({
         import.meta.dirname,
         "./__mocks__/@repo/logger.ts"
       ),
-      "@repo/security": path.resolve(
-        import.meta.dirname,
-        "./__mocks__/@repo/security.ts"
-      ),
     },
   },
   test: {
