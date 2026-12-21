@@ -46,22 +46,23 @@ describe(ExperienceItem, () => {
     expect(screen.getByText(TEXT_IMPROVED)).toBeDefined();
   });
 
-  it("renders list items", () => {
+  it("exposes list items only when expanded", async () => {
     render(<ExperienceItem item={mockExperience} />);
+    expect(screen.queryAllByRole("listitem")).toHaveLength(0);
+    await userEvent.click(screen.getByRole("button"));
     const listItems = screen.getAllByRole("listitem");
     expect(listItems).toHaveLength(2);
   });
 
-  it("shows a hover cursor label until the card is expanded", async () => {
+  it("updates aria-expanded when the card opens", async () => {
     const user = userEvent.setup();
     render(<ExperienceItem item={mockExperience} />);
 
     const button = screen.getByRole("button", { name: "Test Company" });
-    expect(button).toHaveAttribute("data-hover-cursor-label", "Click me!");
+    expect(button).toHaveAttribute("aria-expanded", "false");
 
     await user.click(button);
 
     expect(button).toHaveAttribute("aria-expanded", "true");
-    expect(button).toHaveAttribute("data-hover-cursor-label", "");
   });
 });

@@ -1,26 +1,31 @@
-import type { RefObject } from "react";
-
 import { LightweightMarkdown } from "@/components/shared/lightweight-markdown";
 import type { Experience } from "@/lib/types";
+import { cn } from "@/lib/utils";
 
 interface ExperiencePointsProps {
   contentId: string;
-  contentRef: RefObject<HTMLDivElement | null>;
+  isOpen: boolean;
+  reduceMotion: boolean;
   item: Experience;
 }
 
 export const ExperiencePoints = ({
   contentId,
-  contentRef,
+  isOpen,
+  reduceMotion,
   item,
 }: ExperiencePointsProps) => (
   <div
-    className="h-0 overflow-hidden opacity-0"
+    aria-hidden={!isOpen}
+    className={cn(
+      "grid",
+      isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
+      !reduceMotion && "transition-[grid-template-rows,opacity] duration-300"
+    )}
     id={contentId}
-    ref={contentRef}
   >
-    <div className="pt-4 sm:pl-[72px]">
-      <ul className="flex list-none flex-col gap-2">
+    <div className="overflow-hidden sm:pl-[72px]">
+      <ul className="flex list-none flex-col gap-2 pt-4">
         {item.points.map((point) => (
           <li
             className="flex items-start gap-2 text-muted-foreground text-sm leading-relaxed"
