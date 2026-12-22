@@ -1,7 +1,7 @@
 import { ArrowUpRight, Mail } from "lucide-react";
 import type { RefObject } from "react";
 
-import { Magnetic } from "@/components/effects/magnetic";
+import { Magnetic } from "@/components/shared/effects/magnetic";
 import { ShiftButton } from "@/components/shared/shift-button";
 import { ROUTES } from "@/lib/constants/navigation";
 

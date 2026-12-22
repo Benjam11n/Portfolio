@@ -1,69 +1,36 @@
-# Homepage Media Workflow
+# Homepage Media
 
-These assets exist to keep the homepage lightweight while preserving hover
-preview polish.
+The homepage loads posters first and fetches preview videos only on interaction.
+Full demos (`video.mp4`) belong on project detail pages.
 
-## Output Files
+## Assets
 
-Each homepage project card uses:
+Project previews live in `apps/web/public/projects/<id>/`:
 
-- `public/projects/<id>/preview.mp4`
-- `public/projects/<id>/preview-poster.jpg`
+- `video.mp4`: full demo and source for the generated files.
+- `preview.mp4`: short, silent homepage preview.
+- `preview-poster.jpg`: still shown before the preview plays.
 
-The GovTech experience logo uses a checked-in lightweight asset:
+`public/experiences/govtech-preview.mp4` is maintained by hand.
 
-- `public/experiences/govtech-preview.mp4`
+## Regenerating previews
 
-## Generation Targets
-
-- Preview duration: `3s`
-- Preview frame rate: `18fps`
-- Preview resolution cap: `640px` wide
-- Video codec: H.264 (`libx264`)
-- Audio: stripped
-- MP4 fast start: enabled
-- Poster format: JPEG
-
-JPEG is used here because the local ffmpeg build in this workspace does not
-include `libwebp`. If WebP support is added later, posters can switch to WebP
-without changing the homepage loading strategy.
-
-## Regenerating Assets
-
-Run from the repo root:
+Requires `ffmpeg`. This overwrites the preview and poster of every project that
+has a `video.mp4`:
 
 ```bash
 bash apps/web/scripts/generate-homepage-previews.sh
 ```
 
-## Usage Rules
+## Checks
 
-- Homepage cards must use `preview.mp4`, never `video.mp4`
-- Homepage cards must not attach a preview video source on initial render
-- Full demo videos remain available for project detail pages
-- Raw GIFs should not be used directly on the homepage when a compressed
-  preview can do the job
-
-## Enforced Budgets
-
-- Project preview video: `<= 60 KB`
-- Project preview poster: `<= 30 KB`
-- Project hero image: `<= 300 KB`
-- Experience image/poster: `<= 175 KB`
-- Experience preview video: `<= 60 KB`
-- Homepage GIFs: disallowed
-- Initial `"/"` homepage media transfer: `<= 2 MB`
-- Initial `"/"` route must not request `video.mp4` or `preview.mp4`
-
-## CI Checks
-
-Run from repo root:
+Budgets live in `apps/web/lib/constants/homepage-media-budgets.ts`. If an asset
+exceeds its budget, compress the asset rather than raising the limit.
 
 ```bash
-pnpm --filter web homepage:media-check
-pnpm --filter web test:e2e -- homepage-performance.test.ts
-```
+# File references and sizes
+pnpm homepage:media-check
 
-The static audit checks file references and file sizes. The Playwright test
-checks real `"/"` route behavior so preview media does not quietly return to
-initial page load.
+# Requests made on initial page load
+pnpm --filter web test:e2e --project=chromium homepage-performance.test.ts
+```

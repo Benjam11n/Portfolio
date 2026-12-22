@@ -1,6 +1,6 @@
 "use client";
 
-import { Magnetic } from "@/components/effects/magnetic";
+import { Magnetic } from "@/components/shared/effects/magnetic";
 import { ScrollLink } from "@/components/shared/scroll-link";
 import { ThemeToggle } from "@/components/shared/theme-toggle";
 import {

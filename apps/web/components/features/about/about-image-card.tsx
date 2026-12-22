@@ -2,7 +2,7 @@ import Image from "next/image";
 import { useCallback, useState } from "react";
 import type { RefObject } from "react";
 
-import { Magnetic } from "@/components/effects/magnetic";
+import { Magnetic } from "@/components/shared/effects/magnetic";
 
 interface AboutImageCardProps {
   alt: string;

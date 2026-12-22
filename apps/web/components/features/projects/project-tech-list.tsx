@@ -1,7 +1,7 @@
 "use client";
 
-import { Magnetic } from "@/components/effects/magnetic";
 import { BorderedImage } from "@/components/shared/bordered-image";
+import { Magnetic } from "@/components/shared/effects/magnetic";
 import {
   Tooltip,
   TooltipContent,

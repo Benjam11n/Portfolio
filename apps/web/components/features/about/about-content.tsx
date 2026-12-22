@@ -1,6 +1,6 @@
 import { Mail } from "lucide-react";
 
-import { Magnetic } from "@/components/effects/magnetic";
+import { Magnetic } from "@/components/shared/effects/magnetic";
 import { LightweightMarkdown } from "@/components/shared/lightweight-markdown";
 import { ShiftButton } from "@/components/shared/shift-button";
 import { ABOUT_CONTENT } from "@/lib/constants/about";

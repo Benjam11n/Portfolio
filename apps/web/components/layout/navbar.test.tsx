@@ -26,9 +26,12 @@ vi.mock(
   })
 );
 
-vi.mock(import("@/components/effects/magnetic") as unknown as string, () => ({
-  Magnetic: ({ children }: { children: React.ReactNode }) => children,
-}));
+vi.mock(
+  import("@/components/shared/effects/magnetic") as unknown as string,
+  () => ({
+    Magnetic: ({ children }: { children: React.ReactNode }) => children,
+  })
+);
 
 describe(Navbar, () => {
   beforeEach(() => {

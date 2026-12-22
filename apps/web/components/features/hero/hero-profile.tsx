@@ -1,7 +1,7 @@
 import type { RefObject } from "react";
 
-import { Magnetic } from "@/components/effects/magnetic";
 import { BorderedImage } from "@/components/shared/bordered-image";
+import { Magnetic } from "@/components/shared/effects/magnetic";
 
 interface HeroProfileProps {
   imageRef: RefObject<HTMLDivElement | null>;

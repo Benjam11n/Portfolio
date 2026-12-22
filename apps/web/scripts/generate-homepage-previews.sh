@@ -5,11 +5,8 @@ set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 PROJECTS_DIR="$ROOT_DIR/public/projects"
 
-mapfile -d '' PROJECT_DIRS < <(
-  find "$PROJECTS_DIR" -mindepth 1 -maxdepth 1 -type d -print0 | sort -z
-)
-
-for project_dir in "${PROJECT_DIRS[@]}"; do
+for project_dir in "$PROJECTS_DIR"/*/; do
+  project_dir="${project_dir%/}"
   project_id="$(basename "$project_dir")"
   source_video="$project_dir/video.mp4"
   preview_video="$project_dir/preview.mp4"
