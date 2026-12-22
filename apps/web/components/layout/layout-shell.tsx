@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import { useEffect } from "react";
 import type { ReactNode } from "react";
 
+import { Dither } from "@/components/layout/dither/dither";
 import { useShouldReduceMotion } from "@/lib/hooks/performance/use-should-reduce-motion";
 
 const DynamicNavbar = dynamic(
@@ -41,6 +42,7 @@ export const LayoutShell = ({
   }, [reduceMotion]);
   return (
     <>
+      <Dither lowPower={reduceMotion} />
       <div className="relative z-50 mx-4 w-full max-w-2xl overflow-hidden rounded-xl border border-border/40 bg-card shadow-xl sm:mx-8">
         <main className="w-full" id="main-content">
           {children}

@@ -212,3 +212,40 @@
     translate: 0 -120%;
   }
 }
+
+.dither {
+  mask-image: linear-gradient(
+    to right,
+    black 8%,
+    transparent 38% 62%,
+    black 92%
+  );
+}
+
+.dither:has(canvas:not([hidden]))::before {
+  display: none;
+}
+
+.dither::before {
+  content: "";
+  position: absolute;
+  inset: -96px -48px;
+  background: currentColor;
+  opacity: 0.22;
+  mask: url("/dither.png") center / 1024px repeat;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dither::before {
+    animation: dither-drift 16s ease-in-out -8s infinite alternate;
+  }
+}
+
+@keyframes dither-drift {
+  from {
+    transform: translate(-48px, 96px);
+  }
+  to {
+    transform: translate(48px, -96px);
+  }
+}
