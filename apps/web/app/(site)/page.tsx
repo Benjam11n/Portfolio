@@ -21,11 +21,11 @@ export default function Home() {
           "@context": "https://schema.org",
           "@type": "Person",
           alternateName: "Benjamin Wang Jiayuan",
-          alumniOf: {
+          affiliation: {
             "@type": "CollegeOrUniversity",
             name: "National University of Singapore",
           },
-          jobTitle: "Full Stack Software Engineer",
+          jobTitle: "Software Engineer",
           name: "Benjamin Wang Jiayuan (Benjamin Wang)",
           sameAs: [
             "https://github.com/Benjam11n",
@@ -33,18 +33,13 @@ export default function Home() {
             "https://codedbyben.com",
           ],
           url: "https://codedbyben.com",
-          worksFor: {
-            "@type": "Organization",
-            name: "Government Technology Agency of Singapore (GovTech Singapore)",
-          },
         }}
       />
       <JsonLd
         code={{
           "@context": "https://schema.org",
           "@type": "WebSite",
-          description:
-            "Full Stack Software Engineer & AI Enthusiast based in Singapore.",
+          description: SITE_METADATA.description,
           name: "Benjamin Wang Portfolio",
           url: "https://codedbyben.com",
         }}

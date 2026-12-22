@@ -42,14 +42,12 @@ export const PROJECTS: Project[] = [
   },
   {
     description:
-      "Pioneering a **tele-rehabilitation platform** that combines **real-time computer vision** with **biomechanical analysis**.",
+      "A **tele-rehabilitation app** that uses real-time pose tracking to guide patients through knee exercises.",
     features: [
-      "**Real-time pose detection** with **extremely high accuracy**",
-      "**Low-latency motion analysis** for guided rehab sessions",
-      "**Custom pose smoothing** algorithms",
-      "**Microservices architecture** for ML inference",
-      "**Complex rehabilitation metrics** tracking",
-      "**Gamified recovery** visualization",
+      "**Real-time pose detection** during exercises",
+      "**Pose smoothing** to stabilise feedback",
+      "**Movement tracking** for knee rehabilitation",
+      "**Gamified exercises** to guide recovery",
     ],
     github: "https://github.com/Benjam11n/disknee",
     hero_image: "/projects/disknee/hero.png",
@@ -63,7 +61,7 @@ export const PROJECTS: Project[] = [
     preview_poster: "/projects/disknee/preview-poster.jpg",
     preview_video: "/projects/disknee/preview.mp4",
     subdesc:
-      "**DisKnee** revolutionizes knee recovery by delivering **precise movement tracking** and instant feedback without expensive hardware. Built with **Next.js, React, TypeScript, Tailwind CSS, shadcn/ui**, and a **FastAPI-backed** inference pipeline, custom pose smoothing, and calibrated rehabilitation metrics, it focused on responsive movement analysis with **extremely high pose detection accuracy**.",
+      "**DisKnee** streams video from a **Next.js** app to a **FastAPI** service for pose analysis. Custom smoothing reduces jitter so patients can follow their movements and get feedback as they exercise.",
     techStack: [
       "Next.js",
       "React",
@@ -82,13 +80,12 @@ export const PROJECTS: Project[] = [
   },
   {
     description:
-      "A platform that uses **AI-powered digital twins** to revolutionize **mental health therapy** and treatment.",
+      "A **virtual patient simulator** for practising mental health interviews and receiving live feedback.",
     features: [
-      "**Real-time voice-based** therapy sessions",
-      "**Interactive AI** patient simulations",
-      "**Contextual, condition-specific** responses",
-      "**Learning** from therapeutic techniques",
-      "**Seamless voice processing** interaction",
+      "**Voice conversations** with virtual patients",
+      "**Condition-specific responses** during interviews",
+      "**Live feedback** grounded in retrieved context",
+      "**Transcript analysis** to flag potential risks",
     ],
     github: "https://github.com/Benjam11n/TwinAI",
     hero_image: "/projects/twinAI/hero.png",
@@ -102,7 +99,7 @@ export const PROJECTS: Project[] = [
     preview_poster: "/projects/twinAI/preview-poster.jpg",
     preview_video: "/projects/twinAI/preview.mp4",
     subdesc:
-      "**TwinAI** creates virtual representations of patients’ **psychological states**, enabling therapists to **simulate interventions**, track **mood patterns**, and develop **personalized treatment plans**.",
+      "**TwinAI** uses **Gemini** and retrieval-augmented generation to provide feedback during simulated patient conversations. A **PyTorch** model uses Word2Vec embeddings and an LSTM to flag potential risks in interview transcripts.",
     techStack: [
       "Next.js",
       "React",

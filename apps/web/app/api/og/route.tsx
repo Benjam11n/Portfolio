@@ -41,7 +41,7 @@ export const GET = () =>
             fontWeight: 500,
           }}
         >
-          Full Stack Software Engineer & AI Enthusiast
+          Software Engineer | CS @ NUS
         </span>
         <div
           style={{

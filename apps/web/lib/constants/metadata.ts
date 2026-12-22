@@ -1,6 +1,5 @@
 export const SITE_METADATA = {
   description:
-    "Benjamin Wang Jiayuan is a Full Stack Software Engineer and AI Enthusiast studying Computer Science at the National University of Singapore (NUS). Portfolio showcasing projects and experience.",
-  title:
-    "Benjamin Wang Jiayuan | Computer Science @ NUS | AI Software Engineer",
+    "Benjamin Wang Jiayuan is a software engineer and computer science student at the National University of Singapore. Explore his work in backend services, full-stack applications and cloud infrastructure.",
+  title: "Benjamin Wang Jiayuan | Software Engineer | CS @ NUS",
 } as const;
