@@ -41,13 +41,11 @@ export const useProjectCardPreview = (hasPreviewVideo: boolean) => {
   useEffect(() => {
     const video = previewVideoRef.current;
     if (!video || !isPreviewVisible) return;
+    video.currentTime = 0;
     video.play().catch(() => {
       /* Keep the poster when autoplay is blocked. */
     });
-    return () => {
-      video.pause();
-      video.currentTime = 0;
-    };
+    return () => video.pause();
   }, [isPreviewVisible]);
 
   return {

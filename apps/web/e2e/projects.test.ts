@@ -60,6 +60,8 @@ test.describe("Project Pages", () => {
     await expect(video).toHaveJSProperty("paused", false);
     await page.mouse.move(1, 1);
     await expect(video).toHaveJSProperty("paused", true);
+    await expect(video).toHaveCSS("opacity", "0");
+    await expect(card.locator('img[src*="preview-poster"]')).toHaveCount(0);
     await card.hover();
     await expect(video).toHaveJSProperty("paused", false);
     await page.emulateMedia({ reducedMotion: "reduce" });
