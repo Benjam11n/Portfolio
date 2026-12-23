@@ -6,7 +6,6 @@ export const projectSlugs = [
   "twinAI",
   "zucchini",
   "chip",
-  "worldquant",
   "birds-of-a-feather",
 ] as const;
 

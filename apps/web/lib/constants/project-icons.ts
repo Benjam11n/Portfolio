@@ -5,6 +5,8 @@ const icon = (file: string, colorLight: string, colorDark: string) => ({
 });
 
 export const PROJECT_ICONS = {
+  "Base UI": icon("base-ui.svg", "#18181B", "#18181B"),
+  "Cloudflare Workers": icon("cloudflare-workers.svg", "#FFF3E0", "#3B2005"),
   Docker: icon("docker.svg", "#E1F5FE", "#0D2C4A"),
   "Drizzle ORM": icon("drizzle.svg", "#E3F2FD", "#E3F2FD"),
   Electron: icon("electron.svg", "#f0f0f0", "#f0f0f0"),
@@ -18,6 +20,7 @@ export const PROJECT_ICONS = {
   React: icon("react.svg", "#E0F7FA", "#001b59"),
   Supabase: icon("supabase.svg", "#E8F5E9", "#146541ff"),
   "Tailwind CSS": icon("tailwindcss.png", "#E0F2F1", "#0B2830"),
+  "TanStack Start": icon("tanstack.svg", "#27272A", "#27272A"),
   TypeScript: icon("typescript.svg", "#E3F2FD", "#00273F"),
   Vite: icon("vite.svg", "#EEF2FF", "#231A45"),
   Zustand: icon("zustand.png", "#FFFDE7", "#6f675fff"),

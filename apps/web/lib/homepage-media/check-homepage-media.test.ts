@@ -36,9 +36,6 @@ const seedValidHomepageMedia = (publicDir: string) => {
   writeFileOfSize(publicDir, "/projects/chip/hero.png", 152_000);
   writeFileOfSize(publicDir, "/projects/chip/preview-poster.jpg", 13_000);
   writeFileOfSize(publicDir, "/projects/chip/preview.mp4", 17_000);
-  writeFileOfSize(publicDir, "/projects/worldquant/hero.png", 98_000);
-  writeFileOfSize(publicDir, "/projects/worldquant/preview-poster.jpg", 28_000);
-  writeFileOfSize(publicDir, "/projects/worldquant/preview.mp4", 36_000);
   writeFileOfSize(publicDir, "/projects/birds-of-a-feather/hero.png", 160_000);
   writeFileOfSize(
     publicDir,
@@ -91,18 +88,13 @@ describe(auditHomepageMedia, () => {
   it("fails oversized poster", () => {
     const publicDir = createPublicDir();
     seedValidHomepageMedia(publicDir);
-    writeFileOfSize(
-      publicDir,
-      "/projects/worldquant/preview-poster.jpg",
-      40_000
-    );
+    writeFileOfSize(publicDir, "/projects/chip/preview-poster.jpg", 40_000);
 
     const result = auditHomepageMedia({ publicDir });
 
     expect(
       result.issues.some(
-        (issue) =>
-          issue.itemId === "worldquant" && issue.field === "preview_poster"
+        (issue) => issue.itemId === "chip" && issue.field === "preview_poster"
       )
     ).toBeTruthy();
   });
