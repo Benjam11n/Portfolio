@@ -10,23 +10,23 @@ export const ProjectCardLogoOverlay = ({
   mainTitle,
   project,
 }: ProjectCardLogoOverlayProps) => (
-  <div className="absolute inset-0 flex items-center justify-center bg-black/5 transition-colors group-hover:bg-black/20">
-    <div className="flex items-center gap-2 rounded-xl bg-black/10 px-3 py-1.5 backdrop-blur-md transition-transform duration-500 group-hover:scale-110">
+  <div className="absolute inset-0 flex items-center justify-center bg-black/5 transition-opacity duration-500 group-hover:opacity-0 group-focus-visible:opacity-0">
+    <div className="flex items-center gap-3 rounded-2xl bg-black/10 px-6 py-3 backdrop-blur-md">
       {project.logo && (
         <BorderedImage
           alt={`${project.title} logo`}
           backgroundColor={project.logoStyle?.backgroundColor}
           colorDark={project.logoStyle?.colorDark}
           colorLight={project.logoStyle?.colorLight}
-          containerClassName="h-7 w-7 shrink-0 rounded-lg border-2"
+          containerClassName="h-10 w-10 shrink-0"
           height={32}
-          imageClassName="p-1 object-contain"
+          imageClassName="p-1.5 object-contain"
           src={project.logo}
           style={{ transform: "scale(1.5)" }}
           width={32}
         />
       )}
-      <span className="font-bold text-base text-white tracking-tight drop-shadow-md">
+      <span className="font-bold text-2xl text-white tracking-tight drop-shadow-md">
         {mainTitle}
       </span>
     </div>
