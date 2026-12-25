@@ -9,6 +9,7 @@ import { Projects } from "@/components/sections/projects";
 import { SITE_METADATA } from "@/lib/constants/metadata";
 
 export const metadata = createMetadata({
+  canonical: "/",
   description: SITE_METADATA.description,
   title: SITE_METADATA.title,
 });

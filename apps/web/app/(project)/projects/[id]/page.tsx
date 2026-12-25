@@ -1,3 +1,4 @@
+import { createMetadata } from "@repo/seo";
 import { JsonLd } from "@repo/seo/json-ld";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -7,6 +8,7 @@ import { ProjectHero } from "@/components/features/projects/project-hero";
 import { ProjectNavigation } from "@/components/features/projects/project-navigation";
 import { ProjectOverview } from "@/components/features/projects/project-overview";
 import { SectionCard } from "@/components/shared/section-card";
+import { ROUTES } from "@/lib/constants/navigation";
 import { PROJECTS } from "@/lib/constants/projects";
 
 interface Props {
@@ -27,10 +29,12 @@ export const generateMetadata = async ({
     };
   }
 
-  return {
-    description: `Project detail for ${project.title} - ${project.description.replaceAll("**", "")}`,
-    title: `${project.title} | Benjamin Wang`,
-  };
+  return createMetadata({
+    canonical: ROUTES.PROJECT_DETAIL(id),
+    description: project.description.replaceAll("**", ""),
+    image: project.hero_image,
+    title: project.title,
+  });
 };
 
 export const generateStaticParams = () =>

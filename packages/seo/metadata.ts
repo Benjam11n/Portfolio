@@ -62,9 +62,9 @@ export const createMetadata = ({
     openGraph: {
       ...OPEN_GRAPH_DEFAULTS,
       description,
-      images: image ? [image] : [DEFAULT_IMAGE],
+      images: [image ? { alt: title, url: image } : DEFAULT_IMAGE],
       title,
-      url: SITE_URL,
+      url: canonical ?? SITE_URL,
     },
     other: OTHER_META,
     publisher: PUBLISHER,

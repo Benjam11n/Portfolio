@@ -5,6 +5,7 @@ import { SectionCard } from "@/components/shared/section-card";
 import { EMAIL } from "@/lib/constants/socials";
 
 export const metadata = createMetadata({
+  canonical: "/privacy",
   description:
     "Privacy policy for Benjamin Wang's portfolio website. Learn how we handle your data.",
   title: "Privacy Policy",

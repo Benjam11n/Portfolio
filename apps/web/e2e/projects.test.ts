@@ -14,6 +14,20 @@ test.describe("Project Pages", () => {
       await page.goto(`/projects/${slug}`);
       await waitForPageReady(page);
       await expect(page.locator("h1")).toBeVisible({ timeout: 15_000 });
+
+      const url = `https://codedbyben.com/projects/${slug}`;
+      await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+        "href",
+        url
+      );
+      await expect(page.locator('meta[property="og:url"]')).toHaveAttribute(
+        "content",
+        url
+      );
+      await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+        "content",
+        `https://codedbyben.com/projects/${slug}/hero.png`
+      );
     });
   }
 
