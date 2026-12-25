@@ -19,7 +19,7 @@ export default function PrivacyPage() {
           <p>What this site collects, why, and how to reach me.</p>
         </div>
         <div className="prose prose-sm dark:prose-invert max-w-none space-y-4 text-muted-foreground">
-          <p>Last updated: December 21, 2026</p>
+          <p>Last updated: December 25, 2026</p>
 
           <h3>1. What this policy covers</h3>
           <p>
@@ -55,10 +55,6 @@ export default function PrivacyPage() {
               <strong>Vercel Analytics</strong> for site analytics and event
               measurement
             </li>
-            <li>
-              <strong>PostHog</strong> for analytics when enabled in the site
-              configuration
-            </li>
           </ul>
           <p>
             These providers may process information according to their own terms
@@ -75,18 +71,6 @@ export default function PrivacyPage() {
               target="_blank"
             >
               Vercel Privacy Policy
-            </a>
-            .
-          </p>
-          <p>
-            PostHog privacy information:{" "}
-            <a
-              className="text-primary hover:underline"
-              href="https://posthog.com/privacy"
-              rel="noopener noreferrer"
-              target="_blank"
-            >
-              Privacy Policy
             </a>
             .
           </p>

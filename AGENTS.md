@@ -29,8 +29,7 @@ has real, ongoing reuse.
   directly instead of leaving shims, aliases, or re-exports.
 - Keep static content in `apps/web/lib/constants`.
 - Declare environment variables in `packages/next-config/keys.ts`, which
-  validates them. App code reads `NEXT_PUBLIC_*` values from
-  `@/lib/env/client`.
+  validates them.
 - Keep security, env validation, and analytics intact when simplifying.
 
 ## Components

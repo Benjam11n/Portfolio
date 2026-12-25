@@ -2,9 +2,7 @@
   "extends": "@repo/typescript-config/nextjs.json",
   "compilerOptions": {
     "paths": {
-      "@/*": ["./*"],
-      "@repo/analytics": ["../../packages/analytics/index.tsx"],
-      "@repo/analytics/*": ["../../packages/analytics/*"]
+      "@/*": ["./*"]
     },
     "types": ["@testing-library/jest-dom/vitest", "vitest/globals"],
     "strictNullChecks": true

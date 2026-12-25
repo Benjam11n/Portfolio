@@ -1,6 +1,6 @@
 "use client";
 
-import { trackEvent } from "@repo/analytics";
+import { track } from "@vercel/analytics/react";
 import { ArrowUpRight, Check, Copy, Mail } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 
@@ -9,7 +9,7 @@ import { ShiftButton } from "@/components/shared/shift-button";
 import { Button } from "@/components/ui/button";
 import { EMAIL, SOCIAL_LINKS } from "@/lib/constants/socials";
 
-const trackEmailClick = () => trackEvent("email_click");
+const trackEmailClick = () => track("email_click");
 
 export const Contact = () => {
   const [status, setStatus] = useState("");
@@ -31,7 +31,7 @@ export const Contact = () => {
       return;
     }
     setStatus("Email copied");
-    trackEvent("email_copy");
+    track("email_copy");
   }, []);
 
   return (

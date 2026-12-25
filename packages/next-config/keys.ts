@@ -3,13 +3,7 @@ import { z } from "zod";
 
 export const keys = () =>
   createEnv({
-    client: {
-      NEXT_PUBLIC_POSTHOG_HOST: z.url().optional(),
-      NEXT_PUBLIC_POSTHOG_KEY: z.string().optional(),
-    },
     runtimeEnv: {
-      NEXT_PUBLIC_POSTHOG_HOST: process.env.NEXT_PUBLIC_POSTHOG_HOST,
-      NEXT_PUBLIC_POSTHOG_KEY: process.env.NEXT_PUBLIC_POSTHOG_KEY,
       NEXT_RUNTIME: process.env.NEXT_RUNTIME,
       VERCEL: process.env.VERCEL,
       VERCEL_ENV: process.env.VERCEL_ENV,

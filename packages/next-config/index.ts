@@ -21,5 +21,4 @@ export const config: NextConfig = {
     },
   },
   serverExternalPackages: ["pino", "thread-stream"],
-  transpilePackages: ["@repo/ui", "@repo/analytics"],
 };

@@ -5,7 +5,7 @@ import { EMAIL } from "@/lib/constants/socials";
 
 import { Contact } from "./contact";
 
-vi.mock(import("@repo/analytics"), () => ({ trackEvent: vi.fn() }));
+vi.mock(import("@vercel/analytics/react"), () => ({ track: vi.fn() }));
 
 describe(Contact, () => {
   afterEach(() => vi.restoreAllMocks());

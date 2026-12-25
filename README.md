@@ -27,7 +27,6 @@ Requires the Node and pnpm versions pinned in [`package.json`](./package.json).
 
 ```bash
 pnpm install
-cp apps/web/.env.example apps/web/.env.local
 pnpm dev
 ```
 
