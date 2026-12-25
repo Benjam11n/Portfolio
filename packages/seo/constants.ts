@@ -1,7 +1,6 @@
 /** SEO constants for Portfolio */
 
 export const KEYWORDS = [
-  "three.js",
   "react",
   "next.js",
   "portfolio",
@@ -80,7 +79,7 @@ export const DEFAULT_IMAGE = {
   alt: "Benjamin Wang Portfolio",
   height: 630,
   type: "image/png" as const,
-  url: "/api/og",
+  url: "/og.png",
   width: 1200,
 } as const;
 
@@ -91,6 +90,5 @@ export const OTHER_META = {
   "application-name": APPLICATION_NAME,
   "color-scheme": "dark",
   "msapplication-TileColor": MSAPPLICATION_TILE_COLOR,
-  "msapplication-config": "/browserconfig.xml",
   "theme-color": THEME_COLOR,
 } as const;

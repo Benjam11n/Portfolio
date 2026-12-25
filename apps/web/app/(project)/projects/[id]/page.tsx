@@ -51,7 +51,7 @@ export default async function ProjectPage({ params }: Props) {
   }
 
   return (
-    <main className="mx-auto flex flex-col gap-4 p-2">
+    <div className="mx-auto flex flex-col gap-4 p-2">
       <JsonLd
         code={{
           "@context": "https://schema.org",
@@ -85,6 +85,6 @@ export default async function ProjectPage({ params }: Props) {
           <ProjectNavigation currentId={id} />
         </SectionCard>
       )}
-    </main>
+    </div>
   );
 }

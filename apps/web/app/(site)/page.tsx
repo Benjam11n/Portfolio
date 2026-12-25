@@ -16,7 +16,7 @@ export const metadata = createMetadata({
 
 export default function Home() {
   return (
-    <main className="mx-auto flex flex-col gap-4 p-2">
+    <div className="mx-auto flex flex-col gap-4 p-2">
       <JsonLd
         code={{
           "@context": "https://schema.org",
@@ -50,6 +50,6 @@ export default function Home() {
       <Experience />
       <Projects />
       <Contact />
-    </main>
+    </div>
   );
 }
