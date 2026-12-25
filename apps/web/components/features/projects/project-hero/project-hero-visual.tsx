@@ -21,7 +21,7 @@ export const ProjectHeroVisual = ({ project }: ProjectHeroVisualProps) => {
   }
 
   return (
-    <div className="hero-visual group w-full overflow-hidden rounded-2xl border border-border/50 bg-secondary shadow-lg">
+    <div className="group w-full overflow-hidden rounded-2xl border border-border/50 bg-secondary shadow-lg">
       <div className="relative aspect-video w-full">
         {heroImageError ? (
           <div className="flex h-full w-full items-center justify-center text-muted-foreground">

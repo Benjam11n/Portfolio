@@ -31,15 +31,40 @@ test.describe("Project Pages", () => {
     });
   }
 
+  test("never hides the project hero while loading", async ({ page }) => {
+    await enableMotion(page);
+    await page.addInitScript(() => {
+      const check = () => {
+        const image = document.querySelector('img[alt$=" hero"]');
+        if (image?.checkVisibility({ opacityProperty: true }) === false) {
+          document.documentElement.dataset.heroHidden = "true";
+        }
+        requestAnimationFrame(check);
+      };
+      requestAnimationFrame(check);
+    });
+    await page.goto("/projects/zucchini");
+    await waitForPageReady(page);
+    await expect(page.locator("html")).not.toHaveAttribute("data-hero-hidden");
+  });
+
   test("keeps the project hero still with reduced motion", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/projects/zucchini");
     await waitForPageReady(page);
-    await expect(page.locator(".hero-visual")).toHaveCSS("transform", "none");
-    await expect(page.locator(".hero-title")).toBeVisible();
-    await expect(page.locator(".hero-header-item strong").first()).toHaveText(
-      "Zucchini"
-    );
+    await expect(page.locator("h1")).toBeVisible();
+    expect(
+      await page.evaluate(
+        () =>
+          document
+            .getAnimations()
+            .filter(
+              (animation) =>
+                animation instanceof CSSAnimation &&
+                animation.animationName === "rise"
+            ).length
+      )
+    ).toBe(0);
   });
 
   test("loads the overview video only when visible", async ({ page }) => {

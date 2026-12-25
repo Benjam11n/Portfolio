@@ -13,7 +13,7 @@ export const ProjectHeroActions = ({ project }: ProjectHeroActionsProps) => {
   }
 
   return (
-    <div className="hero-header-item flex flex-wrap gap-3">
+    <div className="flex flex-wrap gap-3">
       {project.href && (
         <ShiftButton
           href={project.href}

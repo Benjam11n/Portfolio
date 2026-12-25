@@ -18,7 +18,7 @@ export const ProjectHeroHeading = ({
         backgroundColor={project.logoStyle?.backgroundColor}
         colorDark={project.logoStyle?.colorDark}
         colorLight={project.logoStyle?.colorLight}
-        containerClassName="hero-logo h-12 w-12 shrink-0"
+        containerClassName="h-12 w-12 shrink-0"
         height={PROJECT_HERO_LOGO_SIZE}
         imageClassName="p-2 object-contain"
         src={project.logo}
@@ -26,7 +26,7 @@ export const ProjectHeroHeading = ({
         width={PROJECT_HERO_LOGO_SIZE}
       />
     )}
-    <h1 className="hero-title text-balance font-bold text-3xl tracking-tight sm:text-4xl">
+    <h1 className="text-balance font-bold text-3xl tracking-tight sm:text-4xl">
       {title}
     </h1>
   </div>

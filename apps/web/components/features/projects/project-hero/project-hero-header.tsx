@@ -14,7 +14,7 @@ export const ProjectHeroHeader = ({
 }: ProjectHeroHeaderProps) => (
   <div className="mb-8">
     <ProjectHeroHeading project={project} title={title} />
-    <div className="hero-header-item mb-6 max-w-2xl text-pretty text-base text-muted-foreground leading-relaxed sm:text-lg">
+    <div className="mb-6 max-w-2xl text-pretty text-base text-muted-foreground leading-relaxed sm:text-lg">
       <LightweightMarkdown>{project.description}</LightweightMarkdown>
     </div>
     <ProjectHeroActions project={project} />
