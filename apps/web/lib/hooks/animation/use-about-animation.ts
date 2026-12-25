@@ -29,12 +29,7 @@ const showAboutContent = () => {
     rotate: imageRotation,
     scale: 1,
   });
-  gsapCore.set([".about-text", ".about-button"], {
-    autoAlpha: 1,
-    scale: 1,
-    x: 0,
-    y: 0,
-  });
+  gsapCore.set(".about-button", { autoAlpha: 1, scale: 1, x: 0 });
 };
 
 const animateAboutContent = (
@@ -61,17 +56,6 @@ const animateAboutContent = (
         scale: 1,
         stagger: ANIMATION_STAGGER.SLOW,
       }
-    )
-    .fromTo(
-      ".about-text",
-      { autoAlpha: 0, y: 30 },
-      {
-        autoAlpha: 1,
-        duration: ANIMATION_DURATION.MEDIUM_SLOW / 1000,
-        stagger: ANIMATION_STAGGER.STANDARD,
-        y: 0,
-      },
-      `-=${ANIMATION_DURATION.LONG / 1000}`
     )
     .fromTo(
       ".about-button",

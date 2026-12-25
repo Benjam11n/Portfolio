@@ -5,13 +5,17 @@ import { LightweightMarkdown } from "@/components/shared/lightweight-markdown";
 import { ShiftButton } from "@/components/shared/shift-button";
 import { ABOUT_CONTENT } from "@/lib/constants/about";
 import { ROUTES } from "@/lib/constants/navigation";
+import { cn } from "@/lib/utils";
 
-export const AboutContent = () => (
+export const AboutContent = ({ skip }: { skip: boolean }) => (
   <>
-    <div className="text-foreground text-md leading-relaxed">
-      <div className="about-text translate-y-8 opacity-0">
-        <LightweightMarkdown>{ABOUT_CONTENT.description}</LightweightMarkdown>
-      </div>
+    <div
+      className={cn(
+        "text-foreground text-md leading-relaxed",
+        !skip && "motion-safe:animate-rise"
+      )}
+    >
+      <LightweightMarkdown>{ABOUT_CONTENT.description}</LightweightMarkdown>
     </div>
 
     <div className="about-button opacity-0">

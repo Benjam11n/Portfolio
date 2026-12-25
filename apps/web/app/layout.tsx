@@ -9,7 +9,9 @@ import { SITE_METADATA } from "@/lib/constants/metadata";
 import "./globals.css";
 
 const satoshi = localFont({
+  adjustFontFallback: false,
   display: "swap",
+  fallback: ["Satoshi Fallback"],
   src: "./fonts/Satoshi-Variable.woff2",
   weight: "300 900",
   variable: "--font-sans",

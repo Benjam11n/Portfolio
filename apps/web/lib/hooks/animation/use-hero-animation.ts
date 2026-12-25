@@ -18,7 +18,6 @@ interface UseHeroAnimationOptions {
 }
 
 const duration = ANIMATION_DURATION.MEDIUM_FAST / 1000;
-const rise = { autoAlpha: 1, stagger: ANIMATION_STAGGER.QUICK, y: 0 };
 
 export const useHeroAnimation = ({
   buttonsRef,
@@ -36,7 +35,6 @@ export const useHeroAnimation = ({
       if (skip) {
         gsapCore.set(image, { autoAlpha: 1, rotate: 0, scale: 1, x: 0 });
         gsapCore.set(".hero-badge", { autoAlpha: 1, scale: 1 });
-        gsapCore.set(".char, .hero-text", { autoAlpha: 1, y: 0 });
         gsapCore.set(buttons, { autoAlpha: 1, y: 0 });
         return;
       }
@@ -68,7 +66,6 @@ export const useHeroAnimation = ({
                 x: 0,
               }
             )
-            .to(".char", { ...rise }, 0.1)
             .fromTo(
               ".hero-badge",
               { autoAlpha: 0, scale: 0 },
@@ -78,19 +75,18 @@ export const useHeroAnimation = ({
                 ease: ANIMATION_EASING.BACK_STRONG,
                 scale: 1,
               },
-              `-=${duration - 0.05}`
-            )
-            .fromTo(
-              ".hero-text",
-              { autoAlpha: 0, y: 40 },
-              { ...rise },
-              `-=${duration}`
+              0.1
             )
             .fromTo(
               buttons,
               { autoAlpha: 0, y: 20 },
-              { ...rise, ease: ANIMATION_EASING.POWER3 },
-              `-=${duration}`
+              {
+                autoAlpha: 1,
+                ease: ANIMATION_EASING.POWER3,
+                stagger: ANIMATION_STAGGER.QUICK,
+                y: 0,
+              },
+              0.1
             );
         }
       );

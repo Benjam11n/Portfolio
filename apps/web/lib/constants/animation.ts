@@ -12,8 +12,6 @@ export const ANIMATION_DURATION = {
   LONG: 800,
   /** Medium-fast transition duration (500ms) */
   MEDIUM_FAST: 500,
-  /** Medium-slow transition duration (700ms) */
-  MEDIUM_SLOW: 700,
   /** Quick micro-interaction duration (300ms) */
   QUICK: 300,
   /** Standard transition duration (600ms) - most commonly used */
@@ -48,6 +46,4 @@ export const ANIMATION_STAGGER = {
   QUICK: 0.05,
   /** Slow stagger for deliberate sequences */
   SLOW: 0.15,
-  /** Standard stagger for most sequences */
-  STANDARD: 0.1,
 } as const;

@@ -19,9 +19,10 @@ export const About = () => {
     animationRef: profileImageRef,
     shouldReduceMotion,
   });
+  const skip = shouldReduceMotion || shouldSkipEntranceAnimation;
   useAboutAnimation({
     containerRef,
-    skip: shouldReduceMotion || shouldSkipEntranceAnimation,
+    skip,
   });
 
   return (
@@ -32,7 +33,7 @@ export const About = () => {
           profileImageRef={profileImageRef}
           profileImageSrc={profileImageSrc}
         />
-        <AboutContent />
+        <AboutContent skip={skip} />
       </div>
     </SectionCard>
   );

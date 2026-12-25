@@ -12,6 +12,7 @@ import { useHeroAnimation } from "@/lib/hooks/animation/use-hero-animation";
 import { useShouldSkipEntranceAnimation } from "@/lib/hooks/animation/use-should-skip-entrance-animation";
 import { useShouldReduceMotion } from "@/lib/hooks/performance/use-should-reduce-motion";
 import { useProfileImageSource } from "@/lib/hooks/ui/use-profile-image-source";
+import { cn } from "@/lib/utils";
 
 export const Hero = () => {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -23,11 +24,12 @@ export const Hero = () => {
     animationRef: imageRef,
     shouldReduceMotion,
   });
+  const skip = shouldReduceMotion || shouldSkipEntranceAnimation;
   useHeroAnimation({
     buttonsRef,
     containerRef,
     imageRef,
-    skip: shouldReduceMotion || shouldSkipEntranceAnimation,
+    skip,
   });
 
   return (
@@ -35,15 +37,22 @@ export const Hero = () => {
       <div ref={containerRef}>
         <HeroProfile imageRef={imageRef} profileImageSrc={profileImageSrc} />
 
-        <HeroTitle />
+        <HeroTitle skip={skip} />
 
         {/* Role */}
-        <h2 className="hero-text mb-6 translate-y-10 opacity-0 font-medium text-md text-muted-foreground">
+        <h2
+          className={cn(
+            "mb-6 font-medium text-md text-muted-foreground",
+            !skip && "motion-safe:animate-rise"
+          )}
+        >
           {HERO_CONTENT.role}
         </h2>
 
         {/* Description */}
-        <div className="hero-text mb-8 max-w-sm translate-y-10 opacity-0">
+        <div
+          className={cn("mb-8 max-w-sm", !skip && "motion-safe:animate-rise")}
+        >
           <LightweightMarkdown className="font-sans text-foreground text-md leading-relaxed">
             {HERO_CONTENT.description}
           </LightweightMarkdown>
