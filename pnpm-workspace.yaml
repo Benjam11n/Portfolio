@@ -4,3 +4,8 @@ packages:
 
 # Delay newly published packages by 7 days to reduce exposure to fast-moving supply-chain compromises.
 minimumReleaseAge: 10080
+
+# pnpm 10 skipped these install scripts; pnpm 12 asks for each by name. Set one to true to let it run.
+allowBuilds:
+  esbuild: false
+  lefthook: false
